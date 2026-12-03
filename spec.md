@@ -46,14 +46,9 @@ Reject inputs that produce a nonpositive hole limit or a negative available tole
 
 ## Outputs
 
-Show the selected thread designation and lookup values, then show `H`, `F`, `A`, `T1`, and `T2` with inch units. Include the calculation steps and a plain-language statement identifying the part assigned each tolerance. For floating fasteners, state that each part gets the full available tolerance. For fixed fasteners, state that the clearance hole gets 40% and the threaded hole gets 60% of the available tolerance.
+Show the selected thread designation and lookup values, then show `H`, `F`, `A`, `T1`, and `T2` with inch units. Include the calculation steps and a plain-language statement identifying the part assigned each tolerance. For floating fasteners, state that each part gets the full available tolerance. For fixed fasteners, state that the clearance hole gets 40% and the threaded hole gets 60% of the available tolerance. Show thread-size options in a comparison table, include a labeled section view of the calculation, and show problem results and quiz scores in practice mode.
 
 Keep full precision for calculations and round only for display. Show enough decimal places to reproduce the validation values below, including at least four decimal places when needed.
-
-## Look and feel
-
-How the app looks and is laid out, what it shows when it first opens,
-and how it works on a phone.
 
 ## Validation
 
@@ -68,28 +63,21 @@ For each case, use a fixed fastener, a +0.003 in upper hole deviation, a -0.002 
 
 All values in this table are inches. These cases reproduce the PowerPoint answer sheet. Also verify a floating-fastener case produces `T1 = T2 = H - F`.
 
-## Out of scope
-
-Things the app will NOT do, so the agent doesn't add them.
-The app will show calculated tolerance values with units, the selected thread
-size options for fixed and floating fasteners, and a table comparing the
-available options. It will also show the governing equations, substituted
-values, and a step-by-step explanation of the calculation. A section view will
-illustrate the relevant fit or clearance. Every displayed number must include
-its unit; diagrams must include labels and a legend when needed.
-
 ## Look and feel
-The first screen will present choices for the type of calculation the user
-wants to perform. After a choice, the app will collect the more specific
-problem inputs, calculate the result, and offer a detailed step-by-step view.
-The layout will be readable on a phone and desktop, with a calculation table
-available in the web app. Controls, errors, results, and diagrams will have
-clear labels and accessible contrast.
+The front screen will present choices for the type of calculation the user
+wants to perform. After a choice, the app will collect more specific problem
+inputs, calculate the result, and offer a step-by-step guide, with an option to
+open more detail. The layout will be readable on a phone and desktop, with a
+calculation table available in the web app. Controls, errors, results, and
+diagrams will have clear labels and accessible contrast.
 
 ## Users
-The target users are engineering students and professional engineers who want
-to learn more about GDT certification, share ideas for problems encountered in
-industry or on the ASME exam, and prepare for the GDT certification exam.
+The target users are engineering students and professional engineers seeking to
+learn more about GD&T certification. The app will help them:
+
+1. Learn more about GD&T.
+2. Share ideas for problems engineers may face in industry and on the ASME exam.
+3. Prepare for the GD&T certification exam.
 
 ## Screens and workflow
 1. Home screen: choose a supported GDT calculation.
