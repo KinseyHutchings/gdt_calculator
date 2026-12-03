@@ -1,5 +1,7 @@
 ﻿# Your App's Name
 
+# GDT Calculator
+
 **Purpose:**
 
 Create a web/desktop app that calculates simple Geometric Dimension & Tolerance (GD&T) problems using governing equations. Teach users how to solve fixed- and floating-fastener problems, show the steps and a section view, and support ASME exam practice.
@@ -18,6 +20,12 @@ Use inches throughout. The user selects or enters:
 | Clearance-hole deviations | Enter the upper and lower deviation magnitudes separately. Both must be nonnegative, and the resulting hole limits must be positive. Example: +0.003 in and -0.002 in. |
 | Fastener MMC, F | Use the entered or selected fastener's MMC diameter in inches. Identify its source. The answer-sheet examples use 0.086 in, 0.112 in, 0.138 in, and 0.164 in. |
 | Fixed-fastener split | Use 40% for the clearance hole (T1) and 60% for the threaded hole (T2). If editable, require percentages totaling 100% and keep each part association visible. |
+The app will accept the dimensions and fastener information needed by each
+supported GDT problem. Every numeric value will use US customary units and
+will be labeled with its unit. The final specification must list each input's
+reasonable range and control type (number box, slider, dropdown, or button).
+Invalid, missing, or out-of-range inputs must produce a clear explanation of
+how to correct them.
 
 ## Calculations
 
@@ -63,3 +71,75 @@ All values in this table are inches. These cases reproduce the PowerPoint answer
 ## Out of scope
 
 Things the app will NOT do, so the agent doesn't add them.
+The app will show calculated tolerance values with units, the selected thread
+size options for fixed and floating fasteners, and a table comparing the
+available options. It will also show the governing equations, substituted
+values, and a step-by-step explanation of the calculation. A section view will
+illustrate the relevant fit or clearance. Every displayed number must include
+its unit; diagrams must include labels and a legend when needed.
+
+## Look and feel
+The first screen will present choices for the type of calculation the user
+wants to perform. After a choice, the app will collect the more specific
+problem inputs, calculate the result, and offer a detailed step-by-step view.
+The layout will be readable on a phone and desktop, with a calculation table
+available in the web app. Controls, errors, results, and diagrams will have
+clear labels and accessible contrast.
+
+## Users
+The target users are engineering students and professional engineers who want
+to learn more about GDT certification, share ideas for problems encountered in
+industry or on the ASME exam, and prepare for the GDT certification exam.
+
+## Screens and workflow
+1. Home screen: choose a supported GDT calculation.
+2. Problem setup: enter dimensions, select the fastener/problem options, and
+   review units and valid ranges.
+3. Results: view the calculated tolerance, thread-size options, and comparison
+   table.
+4. Explanation: optionally open the equations and step-by-step work in more
+   detail, including the section view.
+5. Practice mode: generate or select a practice problem when the calculation
+   type supports it, then show the solution after the user submits an answer.
+
+## Platforms and structure
+The deliverable will be a web app containing the calculation table and the
+workflow above. The calculation logic should be separated from the interface
+so that the same governing equations can be tested independently.
+
+## Validation
+The team will maintain at least one exact, hand-worked test case for every
+implemented calculation type. Each case will record the US customary inputs,
+the equation and substitutions, and the expected output with units. Automated
+or repeatable checks will compare the app's results to those hand-worked
+values, including invalid-input behavior and the fixed-versus-floating
+fastener options. Before the final presentation, the team will run the plan,
+record failures in the prompt logs, and document the fixes.
+
+## Out of scope
+The app will not generate 3D models of the calculation. It will not design
+parts that could be used in the construction of a structure. It will not claim
+to replace the ASME standard, a qualified engineer, or formal certification
+training.
+
+## Rubric-aligned project deliverables
+The final project must include evidence for the following:
+
+- A working app that performs the supported calculations as described here
+  without known bugs, with useful engineering substance beyond a mockup.
+- This final specification, including the validation plan and exact
+  hand-worked cases.
+- Validation evidence showing that the team ran the plan, investigated failed
+  cases, and fixed what failed.
+- A README with the project description, usage instructions, screenshots, and
+  run instructions.
+- One complete prompt log in `prompt-logs/` for each team member, using the
+  required date/time, verbatim prompt, response summary, and files-changed
+  format.
+- Commit history and prompt logs showing contributions throughout the project,
+  plus a report describing each team member's contribution.
+- A presentation and demonstration of the working app, including the
+  validation results and a clear explanation of the engineering calculations.
+- At least one thoughtful quality improvement beyond the minimum workflow,
+  such as an especially clear visualization, practice mode, accessibility
+  improvement, or robust error guidance.
