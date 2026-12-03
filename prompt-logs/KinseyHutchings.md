@@ -91,3 +91,10 @@
 
 **Summary of response:** Confirmed the spec changes were already committed and pushed; the branch was up to date. Logged this follow-up request.
 **Files changed:** `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-03 14:43 (local time)
+**Prompt:**
+> Read spec.md and review the design. Don't write any code. Point out any problems and suggest improvements.
+
+**Summary of response:** Reviewed the current specification and identified design ambiguities and missing requirements, including thread classes, fastener MMC, calculation assumptions, validation coverage, data sourcing, and platform/practice-mode scope. No application code was changed.
+**Files changed:** `prompt-logs/KinseyHutchings.md`
