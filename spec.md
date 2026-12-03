@@ -1,0 +1,3 @@
+**Purpose:**
+
+Create a web/desktop app that will calculate simple Geometric Dimension & Tolerance (GDT) problems using governing equations (determining a tolerance value allows options of different thread sizes to determine tolerance for fixed and floating fasteners). Include step-by-step processes to solve the given problems presented to the user. Display a section view of what would happen. Help engineers prepare for taking the ASME to (1) teach how to solve certain problems and (2) generate practice problems for the user.
