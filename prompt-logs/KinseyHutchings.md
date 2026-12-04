@@ -142,3 +142,10 @@
 
 **Summary of response:** Built a responsive, static `index.html` mockup showing the home, problem setup, result preview, explanation, and practice flow on phone and desktop layouts. Kept all controls nonfunctional and clearly marked thread-source verification as pending.
 **Files changed:** `index.html`, `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-04 09:35 (local time)
+**Prompt:**
+> Great mockup! Please build stage 2 from the Team workflow section of spec.md: building the method selector, hole-dimension fields and thread selector. Build only this stage.
+
+**Summary of response:** Made the method selector and bounded hole-dimension inputs active, with range feedback and a thread-role selector. Kept designation and fastener MMC lookup unavailable because the repository has no authorized, verified thread dataset; no calculations were added.
+**Files changed:** `index.html`, `prompt-logs/KinseyHutchings.md`

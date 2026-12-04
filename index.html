@@ -337,6 +337,17 @@
     .control:disabled { color: #6d7f82; opacity: 1; background: #f0f3f0; }
     .input-wrap { position: relative; }
     .input-wrap .control { padding-right: 48px; }
+    .input-wrap .signed-input { padding-left: 27px; }
+    .sign {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 11px;
+      transform: translateY(-50%);
+      color: #60757a;
+      font-size: 12px;
+      pointer-events: none;
+    }
     .unit {
       position: absolute;
       top: 50%;
@@ -361,6 +372,19 @@
     .form-note svg { width: 15px; height: 15px; flex: none; }
     .form-actions { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .form-actions .quiet-link { font-size: 10px; }
+    .status-control {
+      min-height: 40px;
+      height: auto;
+      display: flex;
+      align-items: center;
+      color: #765437;
+      background: #fff8f1;
+      font-size: 10px;
+      line-height: 1.5;
+      white-space: normal;
+    }
+    .form-feedback { min-height: 0; margin: 0; color: var(--teal-dark); font-size: 10px; line-height: 1.5; }
+    .form-feedback:not(:empty) { margin-top: 10px; }
 
     .quick-card { display: flex; flex-direction: column; }
     .quick-visual {
@@ -606,8 +630,8 @@
       </nav>
 
       <div class="sidebar-note">
-        <strong>Prototype preview</strong>
-        <p>This page shows the proposed flow. Calculations and thread lookup are not connected yet.</p>
+        <strong>Thread lookup pending</strong>
+        <p>Hole inputs are active. Thread designations and the fastener MMC value require an authorized, verified data source.</p>
       </div>
       <div class="profile">
         <span class="avatar" aria-hidden="true">ST</span>
@@ -621,7 +645,7 @@
     <main class="main">
       <div class="topbar">
         <div class="crumbs">Workspace <span aria-hidden="true">/</span> <strong>Overview</strong></div>
-        <div class="mockup-tag"><span class="dot" aria-hidden="true"></span> Stage-one mockup</div>
+        <div class="mockup-tag"><span class="dot" aria-hidden="true"></span> Stage-two inputs</div>
       </div>
 
       <section id="home" aria-labelledby="welcome-title">
@@ -689,7 +713,7 @@
         <div class="section-heading">
           <div>
             <h2 id="setup-title">Problem setup</h2>
-            <p class="section-subtitle">A guided example from the answer-sheet reference cases.</p>
+            <p class="section-subtitle">Choose a method, enter hole dimensions, and review thread lookup availability.</p>
           </div>
           <span class="pill">Example fixture</span>
         </div>
@@ -699,9 +723,9 @@
             <div class="panel-header">
               <div>
                 <h3 class="panel-title">Define the assembly</h3>
-                <p class="panel-caption">Review each input before following the result preview.</p>
+                <p class="panel-caption">Enter dimensions and select the assembly method. This stage does not calculate results.</p>
               </div>
-              <span class="status"><span class="dot" aria-hidden="true"></span> Static mockup</span>
+              <span class="status"><span class="dot" aria-hidden="true"></span> Inputs active</span>
             </div>
 
             <div class="stepper" aria-label="Walkthrough: setup, result, explanation">
@@ -710,63 +734,77 @@
               <div class="step"><span class="step-badge">C</span>Understand</div>
             </div>
 
-            <form aria-label="Example problem inputs">
+            <form id="setup-form" aria-label="Problem setup inputs" novalidate>
               <div class="field-grid">
                 <div class="field">
                   <label for="method">Calculation method</label>
-                  <select class="control" id="method" disabled>
-                    <option>Fixed fastener</option>
+                  <select class="control" id="method" name="method" required>
+                    <option value="fixed">Fixed fastener</option>
+                    <option value="floating">Floating fastener</option>
                   </select>
-                </div>
-                <div class="field">
-                  <label for="thread">Fastener designation</label>
-                  <select class="control" id="thread" disabled>
-                    <option>Unavailable — source verification pending</option>
-                  </select>
-                  <p class="field-hint">Thread lookup is not represented as verified in this preview.</p>
+                  <p class="field-hint" id="method-description" aria-live="polite">The fixed method assigns 40% of the available budget to the clearance hole and 60% to the threaded hole.</p>
                 </div>
                 <div class="field">
                   <label for="basic-hole">Clearance-hole basic diameter</label>
                   <div class="input-wrap">
-                    <input class="control" id="basic-hole" type="text" value="0.120" disabled>
+                    <input class="control" id="basic-hole" name="basic-hole" type="number" value="0.1200" min="0.0001" max="6.0000" step="0.0001" inputmode="decimal" required aria-describedby="basic-hole-hint">
                     <span class="unit">in</span>
                   </div>
+                  <p class="field-hint" id="basic-hole-hint">Allowed: 0.0001 in to 6.0000 in, step 0.0001 in.</p>
                 </div>
                 <div class="field">
-                  <label for="fastener">Fastener MMC, F</label>
-                  <div class="input-wrap">
-                    <input class="control" id="fastener" type="text" value="0.086" disabled>
-                    <span class="unit">in</span>
-                  </div>
-                  <p class="field-hint">Reference fixture value only; not a verified lookup.</p>
+                  <label for="fastener-designation">External fastener designation</label>
+                  <select class="control" id="fastener-designation" name="fastener-designation" disabled aria-describedby="fastener-designation-hint">
+                    <option value="">Unavailable — source verification pending</option>
+                  </select>
+                  <p class="field-hint" id="fastener-designation-hint">Complete size, TPI, series, and class options require a verified external-thread dataset.</p>
                 </div>
                 <div class="field">
-                  <label for="upper-dev">Upper hole deviation</label>
-                  <div class="input-wrap">
-                    <input class="control" id="upper-dev" type="text" value="+0.003" disabled>
-                    <span class="unit">in</span>
-                  </div>
+                  <label for="internal-designation">Internal threaded-hole designation</label>
+                  <select class="control" id="internal-designation" name="internal-designation" disabled aria-describedby="internal-designation-hint">
+                    <option value="">Unavailable — source verification pending</option>
+                  </select>
+                  <p class="field-hint" id="internal-designation-hint">The fixed-fastener setup shows both threaded components; internal-thread data is not verified yet.</p>
                 </div>
                 <div class="field">
-                  <label for="lower-dev">Lower hole deviation</label>
+                  <label for="fastener">External fastener MMC, F</label>
                   <div class="input-wrap">
-                    <input class="control" id="lower-dev" type="text" value="−0.002" disabled>
+                    <input class="control" id="fastener" name="fastener-mmc" type="text" value="Unavailable" readonly aria-describedby="fastener-hint">
+                  </div>
+                  <p class="field-hint" id="fastener-hint">Read-only; populated from the external designation's verified source row when available.</p>
+                </div>
+                <div class="field">
+                  <label for="upper-dev">Upper hole deviation magnitude</label>
+                  <div class="input-wrap">
+                    <span class="sign" aria-hidden="true">+</span>
+                    <input class="control signed-input" id="upper-dev" name="upper-deviation" type="number" value="0.0030" min="0" max="5.8800" step="0.0001" inputmode="decimal" required aria-describedby="upper-dev-hint">
                     <span class="unit">in</span>
                   </div>
+                  <p class="field-hint" id="upper-dev-hint">Magnitude must be 0 in or greater; maximum hole limit may not exceed 6.0000 in.</p>
+                </div>
+                <div class="field">
+                  <label for="lower-dev">Lower hole deviation magnitude</label>
+                  <div class="input-wrap">
+                    <span class="sign" aria-hidden="true">−</span>
+                    <input class="control signed-input" id="lower-dev" name="lower-deviation" type="number" value="0.0020" min="0" max="0.1199" step="0.0001" inputmode="decimal" required aria-describedby="lower-dev-hint">
+                    <span class="unit">in</span>
+                  </div>
+                  <p class="field-hint" id="lower-dev-hint">Magnitude must be less than the basic diameter; minimum hole limit must remain positive.</p>
                 </div>
                 <div class="field full">
-                  <label for="split">Fixed-fastener allocation</label>
-                  <input class="control" id="split" type="text" value="Clearance hole: 40% · Threaded hole: 60%" disabled>
+                  <label for="thread-status">Thread data status</label>
+                  <output class="control status-control" id="thread-status" aria-live="polite">External and internal thread lookups are unavailable — authorized source, reuse permission, and fastener MMC mapping are not yet documented.</output>
                 </div>
               </div>
               <div class="form-note" role="note">
                 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5m0-8h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                <span>Mockup only: inputs are illustrative and controls are disabled. The thread source and the meaning of <strong>F</strong> must be verified before calculation.</span>
+                <span>Thread lookup stays unavailable until the data source and the meaning of <strong>F</strong> are verified. No nominal major diameter is substituted for <strong>F</strong>.</span>
               </div>
               <div class="form-actions">
-                <a class="quiet-link" href="#home">← Change calculation method</a>
-                <a class="button light small" href="#results">Preview the result <span aria-hidden="true">→</span></a>
+                <span class="field-hint">The result preview remains a fixed reference fixture and will not change with these inputs.</span>
+                <button class="button light small" type="submit">Check input ranges <span aria-hidden="true">→</span></button>
               </div>
+              <p class="form-feedback" id="input-feedback" role="status" aria-live="polite"></p>
             </form>
           </div>
 
@@ -915,5 +953,55 @@
       </footer>
     </main>
   </div>
+  <script>
+    const setupForm = document.querySelector("#setup-form");
+    const methodSelect = document.querySelector("#method");
+    const methodDescription = document.querySelector("#method-description");
+    const threadStatus = document.querySelector("#thread-status");
+    const basicHole = document.querySelector("#basic-hole");
+    const upperDeviation = document.querySelector("#upper-dev");
+    const lowerDeviation = document.querySelector("#lower-dev");
+    const inputFeedback = document.querySelector("#input-feedback");
+
+    function updateDimensionLimits() {
+      if (!basicHole.value || !Number.isFinite(Number(basicHole.value))) {
+        upperDeviation.max = "6.0000";
+        lowerDeviation.max = "0.0000";
+        return;
+      }
+
+      const basicUnits = Math.round(Number(basicHole.value) * 10000);
+      const upperMaxUnits = Math.max(0, 60000 - basicUnits);
+      const lowerMaxUnits = Math.max(0, basicUnits - 1);
+      upperDeviation.max = (upperMaxUnits / 10000).toFixed(4);
+      lowerDeviation.max = (lowerMaxUnits / 10000).toFixed(4);
+    }
+
+    function updateMethodDescription() {
+      methodDescription.textContent = methodSelect.value === "fixed"
+        ? "The fixed method assigns 40% of the available budget to the clearance hole and 60% to the threaded hole."
+        : "The floating method assigns 100% of the available budget to each feature.";
+    }
+
+    setupForm.addEventListener("input", () => {
+      updateDimensionLimits();
+      inputFeedback.textContent = "";
+    });
+
+    setupForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      updateDimensionLimits();
+      if (!setupForm.reportValidity()) {
+        inputFeedback.textContent = "Correct the highlighted fields using the allowed ranges shown beside them.";
+        return;
+      }
+
+      inputFeedback.textContent = "Method and hole dimensions are within their allowed ranges. Thread lookup is unavailable, so no calculation was performed.";
+    });
+
+    methodSelect.addEventListener("change", updateMethodDescription);
+    updateDimensionLimits();
+    updateMethodDescription();
+  </script>
 </body>
 </html>
