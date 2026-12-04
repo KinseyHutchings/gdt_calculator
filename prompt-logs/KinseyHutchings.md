@@ -170,3 +170,10 @@
 
 **Summary of response:** Changed the explanation and practice section titles to the requested wording and removed the redundant explanatory subtitle beneath each title.
 **Files changed:** `index.html`, `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-04 10:06 (local time)
+**Prompt:**
+> F for the external fastener MMC is the nominal major diameter of the thread. What recommendations do you have for the calculation and overview based on this definition of the external fastener MMC, F?
+
+**Summary of response:** Recommended making `F` explicitly come from the selected external thread's nominal major diameter, clarifying its MMC terminology and data provenance, and updating the calculation, comparison, UI, and validation requirements consistently. No calculation or interface changes were made.
+**Files changed:** `prompt-logs/KinseyHutchings.md`
