@@ -18,7 +18,7 @@ standard, a qualified engineer, or formal certification training.
 - The initial supported calculation is a simplified assembly with a clearance
   hole and a threaded fastener, using the fixed-fastener or floating-fastener
   method described below.
-- Use “GD&T” consistently in user-facing content. “GDT Calculator” is the
+- Use â€œGD&Tâ€ consistently in user-facing content. â€œGDT Calculatorâ€ is the
   product name.
 - `T1` and `T2` are diametral position-tolerance zone values, in inches. `T1`
   applies to the clearance-hole feature; `T2` applies to the threaded-hole
@@ -37,24 +37,23 @@ universal ASME rule.
 
 1. `H` is the clearance hole's MMC diameter: the basic hole diameter minus the
    magnitude of its lower deviation.
-2. `F` is the fastener MMC diameter used by the answer-sheet method. It is an
-   independently sourced value; do not infer it from nominal major diameter.
+2. `F` is populated from the selected fastener designation using the verified fastener MMC value in the authorized lookup dataset. Show the source row and diameter definition; never substitute nominal major diameter without a verified mapping.
 3. `A = H - F` is the available diametral clearance budget.
-4. For a floating-fastener problem, `T1 = 100% × A` and `T2 = 100% × A`. Each
+4. For a floating-fastener problem, `T1 = 100% Ã— A` and `T2 = 100% Ã— A`. Each
    feature gets the full available tolerance under this project's
    floating-fastener method.
-5. For a fixed-fastener problem, `T1 = 40% × A` and `T2 = 60% × A`. This
+5. For a fixed-fastener problem, `T1 = 40% Ã— A` and `T2 = 60% Ã— A`. This
    fixed split reproduces the supplied answer sheet and is not user-editable
    in the initial release.
 6. Reject a case when either hole limit is nonpositive or `A < 0`. If `A = 0`,
    show zero tolerance and clearly warn that no clearance budget remains.
 
-Before release, document the assembly constraint represented by “fixed” and
-“floating” and confirm that the illustrated feature relationships match the
+Before release, document the assembly constraint represented by â€œfixedâ€ and
+â€œfloatingâ€ and confirm that the illustrated feature relationships match the
 answer-sheet method. Keep the assumptions visible in the explanation view so
 users do not mistake this simplified model for a complete GD&T analysis.
 Until the answer sheet defines the physical assembly constraints, treat
-“fixed” and “floating” as names for the two calculation methods above; do not
+â€œfixedâ€ and â€œfloatingâ€ as names for the two calculation methods above; do not
 claim that the diagrams establish a universal engineering definition.
 
 ## Thread data and fastener MMC
@@ -77,25 +76,17 @@ claim that the diagrams establish a universal engineering definition.
   diameter, major-diameter limits, pitch-diameter limits, minor-diameter value
   or range, tensile-stress area when supplied, and the standard name and
   edition. Label major and pitch diameters separately.
-- `F` must be shown with its source and definition. The current reference
-  values (`0.086 in`, `0.112 in`, `0.138 in`, and `0.164 in`) match the answer
-  sheet, but must not be assumed to be MMC merely because they match nominal
-  major diameters. Before deriving `F` from a thread designation, verify the
-  exact diameter/limit used by the answer sheet against an authorized source.
-- Until that mapping is verified, accept `F` as an explicit positive input
-  with a required source label. Do not auto-substitute nominal major diameter
-  for `F` or claim that a thread lookup derived it.
-- If an authorized dataset provides a verified `F` for a designation, the UI
-  may offer it as a selectable value and must show the exact source row and
-  diameter definition. Thread-size comparisons may use only candidates with
-  verified `F` values defined on the same basis as the selected calculation.
+- Populate `F` from the selected external fastener designation using a verified fastener MMC value in the authorized lookup dataset. Show the exact source row and diameter definition. Do not substitute nominal major diameter for `F` unless the verified mapping explicitly defines them as the same.
+- If a designation has no verified `F` mapping, mark it unavailable for calculation. Thread-size comparisons may use only candidates with verified `F` values defined on the same basis as the selected calculation.
 
-The following are release gates: document an authorized data source and reuse
-permission; verify how the answer sheet defines `F`; publish the supported
-thread-combination list and its exact values; and confirm the physical
-fixed/floating feature relationships with the answer-sheet source. Until these
-gates are met, keep manual `F` entry available, label thread-derived results
-as unavailable, and do not claim engineering equivalence to the standard.
+Do not mark the engineering verification complete until every item in the release checklist below has supporting evidence. Until then, mark thread-derived `F` values as unavailable and do not claim engineering equivalence to the standard.
+
+### Engineering verification before release
+
+- Record the authorized source, standard edition, table, and data fields for every thread value. Document permission to bundle or access the data.
+- Confirm the answer sheet's exact definition and source for `F`; record the corresponding lookup field and verify the reference values against it. Do not assume nominal major diameter is `F`.
+- Publish and verify the supported size/TPI/series/class combinations and their lookup values against the selected source.
+- Confirm what physical assembly constraints the project means by fixed and floating. Check that the diagrams represent those constraints and the answer-sheet method.
 
 ## Inputs
 
@@ -112,7 +103,7 @@ explains how to correct them; do not silently clamp or substitute values.
 | Clearance-hole basic diameter | Number input, step `0.0001 in` | `0.0001 in` through `6.0000 in`. This is the app's input limit, not a claim about the full standard range. |
 | Upper hole deviation magnitude | Number input, step `0.0001 in` | `0 in` through `6.0000 in`, subject to the maximum hole limit being no greater than `6.0000 in`. |
 | Lower hole deviation magnitude | Number input, step `0.0001 in` | `0 in` through basic diameter minus `0.0001 in`, so minimum hole limit remains at least `0.0001 in`. |
-| Fastener MMC diameter, `F` | Verified lookup or number input with source | `0.0001 in` through `6.0000 in`, subject to the explicitly documented MMC definition and `F <= H`. |
+| Fastener MMC diameter, `F` | Read-only lookup from the selected external fastener designation; show source and diameter definition | Must have a verified mapping in the authorized dataset and be positive and no greater than `H`. If no verified mapping exists, the designation is unavailable for calculation. |
 | Fixed-fastener split | Read-only display | Fixed at 40% for `T1` and 60% for `T2` in the initial release. |
 | Practice answer | Number input, step `0.0001 in` | `0 in` through `6.0000 in`; use the unit and precision shown with the question. |
 
@@ -131,16 +122,15 @@ versioned dataset. Show its full designation and available lookup values.
 Explain that nominal major diameter and pitch diameter are different values,
 and show the source and edition for every lookup.
 
-### Position-tolerance budget
-
-Calculate at full precision:
-
-1. Minimum hole limit / hole MMC: `H = basic hole diameter - lower deviation magnitude`.
-2. Maximum hole limit: `basic hole diameter + upper deviation magnitude`.
-3. Available diametral budget: `A = H - F`.
-4. Floating-fastener method: `T1 = 100% × A`; `T2 = 100% × A`.
-5. Fixed-fastener method: `T1 = 40% × A`; `T2 = 60% × A`.
-
+1. Fastener MMC: read `F` from the selected external fastener designation's
+   verified MMC field in the authorized lookup dataset. Show the source row
+   and diameter definition; do not substitute nominal major diameter unless
+   the verified mapping explicitly defines it as `F`.
+2. Minimum hole limit / hole MMC: `H = basic hole diameter - lower deviation magnitude`.
+3. Maximum hole limit: `basic hole diameter + upper deviation magnitude`.
+4. Available diametral budget: `A = H - F`.
+5. Floating-fastener method: `T1 = 100% × A`; `T2 = 100% × A`.
+6. Fixed-fastener method: `T1 = 40% × A`; `T2 = 60% × A`.
 Show substitutions using the selected input values. Keep full precision in the
 calculation logic; round only for display. Do not treat the unused upper
 deviation as if it changes `H` or `A`.
@@ -181,7 +171,7 @@ Clearly distinguish rounded display values from full-precision values.
    select supported thread data, and review units and valid ranges.
 3. Results: see the calculation, thread lookup, candidate comparison, and
    section view.
-4. Explanation: open detailed equations and assumptions.
+4. Explanation: open detailed equations and assumptions. Define MMC, TPI, `H`, `F`, `A`, `T1`, and `T2` in plain language. Explain why the selected fixed- or floating-fastener method uses its equations, and connect each result to its input or lookup source. Address common GD&T confusion: distinguish nominal major diameter from pitch diameter and from the verified MMC value `F`; explain basic, minimum, and maximum hole diameters; and clarify that `T1` and `T2` are diametral tolerance-zone values, with radial offset equal to half the diametral value when discussing feature-center displacement. Keep the explanation within this project's simplified answer-sheet assumptions.
 5. Practice: generate or select a valid problem, accept an answer, and show
    the worked solution after submission.
 
@@ -224,9 +214,7 @@ is derived correctly from any thread designation.
 
 ### Floating-fastener reference case
 
-Use the first fixed-fastener row's dimensions and `F` as an explicit
-source-labeled input. Verify `H = 0.118 in`, `A = 0.032 in`, `T1 = 0.032 in`,
-and `T2 = 0.032 in`.
+Use the first fixed-fastener row's dimensions and select the fastener designation whose verified lookup supplies `F = 0.086 in`. Verify `H = 0.118 in`, `A = 0.032 in`, `T1 = 0.032 in`, and `T2 = 0.032 in`.
 
 ### Additional required checks
 
@@ -248,6 +236,25 @@ and `T2 = 0.032 in`.
   are checked at the documented display precision, the score is correct, and
   the section view labels and text description match the selected method.
 
+### Validation plan
+
+Run these checks on the completed app. For each check, record the build or revision, browser and device, exact inputs and steps, expected result, observed result, pass/fail, and evidence (such as a screenshot or calculation capture). A check passes only when the observed result matches the expected result and no unrelated value or state changes.
+
+| Check | How to test | Expected result and pass evidence |
+| --- | --- | --- |
+| Fixed-fastener reference calculations | Enter each of the four reference cases above with the stated hole deviations and fixed split. | `H`, `A`, `T1`, and `T2` match the table exactly at the displayed precision; retain a result capture for every case. |
+| Floating-fastener calculation | Use the floating reference case above. | `T1 = T2 = A = 0.032 in`; the explanation says each feature gets the full available tolerance. |
+| Budget boundaries | Enter cases where `A > 0`, `A = 0`, and `A < 0`. | Positive `A` calculates normally; zero shows zero tolerance and a no-clearance warning; negative `A` is rejected with a corrective message and no result. |
+| Hole deviation independence | Change only the upper hole deviation while keeping all other inputs fixed, then change only the lower deviation. | The upper deviation changes the maximum hole limit but not H or A; the lower deviation changes the minimum hole limit, H, and A as specified. |
+| Input boundary and break tests | Try blank fields, zero and negative diameters, negative deviations, lower deviation equal to or greater than the basic diameter, values just inside and outside each documented limit or step, extremely large values, nonnumeric text, `NaN`, and positive or negative infinity. | Valid boundary values are handled as specified. Invalid values show a corrective error, do not calculate, and never display `NaN`, infinity, or stale results. |
+| Lookup and `F` provenance | Select supported external and internal designations, then try unsupported size/TPI/series/class combinations and a designation without verified `F`. | Supported rows display the correct complete designation and sourced values. Unsupported or unverified selections are unavailable; `F` is not inferred from nominal major diameter. |
+| Stale-selection and locked-field tests | Select a fastener, note `F`, change designation repeatedly, switch calculation method, and try to edit read-only `F` and the fixed split. | The displayed `F` and results always match the current selection; old values never persist. The split remains 40%/60% and cannot be changed. |
+| Thread-size comparison | Use a case with candidates producing positive, zero, and negative `A`; inspect ordering and source labels. | Positive candidates calculate and sort by nominal major diameter; zero-budget candidates are identified; negative-budget or unverified candidates are excluded with a reason. |
+| Units, precision, and rounding | Review every input and output, then use values that exercise the documented display precision and exact rounding ties. | Every displayed dimension and tolerance has inch units; arithmetic keeps full precision and display rounding follows the documented rule. Results reproduce the answer-sheet values. |
+| Diagram and explanation | Review both methods and compare all labels and allocations with the selected calculation. | The diagram and text identify the same features, limits, method, and tolerance allocation; the explanation distinguishes the diameter concepts and diametral tolerance from radial offset. |
+| Practice and accessibility | Generate valid and invalid practice candidates; submit correct and incorrect answers; navigate by keyboard and inspect phone and desktop layouts. | Only valid problems appear; answer checking, one-submission behavior, worked solution, and score follow the spec. Controls and results remain labeled, usable by keyboard, and readable at both screen sizes. |
+
+If any check fails, capture the inputs and observed output, investigate and fix the cause, then rerun that check and any affected checks. Record the fix and retest result; do not report a failed check as passing.
 Before the final presentation, run and record this plan, document failures and
 fixes, and include the validation evidence in the project deliverables.
 
@@ -258,6 +265,19 @@ fixes, and include the validation evidence in the project deliverables.
   engineering analysis tool.
 - Claiming to replace an ASME standard, a qualified engineer, formal
   certification training, or official exam questions.
+
+## Team workflow
+
+| Stage | Owner | Features and deliverables |
+| --- | --- | --- |
+| 1. Page mockup | Kinsey | Mock up the phone and desktop layouts. Walk through an answer-sheet example from setup to results and show where students open the explanation and practice views. |
+| 2. Inputs and thread lookup | Kinsey | Build the method selector, hole-dimension fields, and thread selector. Document the authorized thread data and populate the read-only fastener MMC value `F` from its verified source row. |
+| 3. Calculator | Colin | Calculate the hole limits, clearance budget, and tolerances for both methods. Apply the locked 40%/60% split for fixed fasteners. Handle invalid inputs and zero clearance, and check the results against the reference cases. |
+| 4. Explanation, diagram, and comparison | Colin | Show the worked equations and explain which feature receives each tolerance. Label the section view for each method and compare supported thread sizes using the same calculation. |
+| 5. Practice mode | Jared | Generate valid problems, grade one submission per question at the stated precision, show the worked solution, and track correct answers over attempted questions. |
+| 6. Validation and demo | Jared | Run the validation plan, record results, and coordinate fixes and retests with the feature owners. Prepare the README, screenshots, validation evidence, and final presentation and demo. |
+
+Each team member maintains their own prompt log and records their work for the contribution report.
 
 ## Project deliverables
 

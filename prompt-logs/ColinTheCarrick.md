@@ -52,3 +52,88 @@
 
 **Summary of response:** Simplified the input, calculation, output, and validation sections in `spec.md` and checked the fixed-fastener equations and four answer-sheet cases against the PowerPoint.
 **Files changed:** spec.md; prompt-logs/ColinTheCarrick.md
+
+## 2026-12-03 14:26 (local time)
+**Prompt:**
+> What additional information should I include in the Inputs section?
+
+**Summary of response:** Identified the fastener MMC definition and source as the main ambiguity, and outlined other useful input behavior to specify, including manual override, fixed-fastener split, and hole tolerance entry.
+**Files changed:** prompt-logs/ColinTheCarrick.md
+Timestamp correction: The entry immediately above was recorded at 2026-12-03 17:19 local time (America/Denver); its heading time was entered incorrectly.
+
+## 2026-12-03 17:24 (local time)
+**Prompt:**
+> Fastener selection: Have F filled from the lookup table.
+> Fixed-fastener split: 40%/60% is locked
+
+**Summary of response:** Updated the spec so the selected external thread lookup row supplies fastener MMC F as its maximum major diameter, and fixed-fastener tolerances use a locked 40%/60% split.
+**Files changed:** spec.md; prompt-logs/ColinTheCarrick.md
+
+## 2026-12-03 17:24 (local time)
+**Prompt:**
+> Fastener selection: Have F filled from the lookup table.
+> Fixed-fastener split: 40%/60% is locked
+
+**Summary of response:** Updated the spec to make F a read-only, source-labeled value from the selected fastener lookup and keep the fixed-fastener split locked at 40%/60%. Unverified lookup mappings remain unavailable rather than guessed.
+**Files changed:** spec.md; prompt-logs/ColinTheCarrick.md
+
+## 2026-12-03 17:27 (local time)
+**Prompt:**
+> Did I miss anything in the Calculations section?
+
+**Summary of response:** Reviewed the current Calculations section against the PowerPoint answer-sheet equations and the specification's input and output rules, then identified any missing calculation steps or assumptions.
+**Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-03 17:26 (local time)
+**Prompt:**
+> add that for me
+
+**Summary of response:** Added the verified lookup step for `F` to the position-tolerance calculation sequence, including source display and the rule against assuming nominal major diameter is MMC.
+**Files changed:** spec.md; prompt-logs/ColinTheCarrick.md
+
+## 2026-12-03 17:30 (local time)
+**Prompt:**
+> What would an engineering student or professor using this app expect to see that isn't in the spec?
+
+**Summary of response:** Compared the current spec with student and instructor workflows, identifying useful missing requirements for learning, assessment, engineering context, and source transparency.
+**Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-03 17:34 (local time)
+**Prompt:**
+> add your explain concetps suggestion to the spec
+
+**Summary of response:** Added an explanation-view requirement to define core terms, explain the selected method's equations, trace outputs to inputs and lookup sources, and distinguish diametral tolerance zones from radial offsets.
+**Files changed:** spec.md; prompt-logs/ColinTheCarrick.md
+
+## 2026-12-03 19:52 (local time)
+**Prompt:**
+> Also add the suggestion Address common GD&T confusion.
+and also the last suggest Close the engineering source questions
+
+**Summary of response:** Expanded the explanation requirement to address common diameter and MMC confusions, and added a release checklist requiring documented thread-data sources and permissions, verified F mapping, supported lookup combinations, and fixed/floating assembly definitions.
+**Files changed:** spec.md; prompt-logs/ColinTheCarrick.md
+
+## 2026-12-03 20:04 (local time)
+**Prompt:**
+> Read spec.md. Don't write any code. Add a Validation plan section that lists how we will check that the app does what the spec says: what to test, what should happen, and how we will know it worked. Include tests that try to break it.
+
+**Summary of response:** Added a documentation-only validation plan with repeatable checks, expected outcomes, pass evidence, boundary and malformed-input tests, stale-selection checks, locked-field tests, and retest guidance for failures.
+**Files changed:** spec.md; prompt-logs/ColinTheCarrick.md
+
+## 2026-12-03 20:14 (local time)
+**Prompt:**
+> Read spec.md. Don't write any code. Write a short overview of the whole app, then suggest how to build it in 4 to 6 stages, starting with a mockup of the page layout. For each stage, tell me what will be built and what should check be checked by me Jared or Kinsey when it's done.
+
+**Summary of response:** Read the specification and proposed six build stages in chat, starting with phone and desktop mockups. Each stage has a suggested reviewer and a concrete acceptance check for the team.
+**Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-03 20:18 (local time)
+**Prompt:**
+> Add a **Team workflow** section to the spec that says who is responsible for which features and other parts of the project.
+> Assign Stages 1 and 2 to Kinsey
+> Assign Stages 3 and 4 to Colin
+> Assign Stages 5 and 6 to Jared
+> each with their associated features
+
+**Summary of response:** Added a Team workflow table assigning all six build stages and their features to Kinsey, Colin, and Jared. Included ownership of validation, documentation, and the demo, plus each member's contribution record.
+**Files changed:** spec.md; prompt-logs/ColinTheCarrick.md
