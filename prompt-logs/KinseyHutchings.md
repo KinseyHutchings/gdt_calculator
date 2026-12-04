@@ -163,3 +163,10 @@
 
 **Summary of response:** Confirmed the requested subtitle text is already in the current HTML, then reopened the latest local page so the changes are visible in the browser.
 **Files changed:** `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-04 09:49 (local time)
+**Prompt:**
+> I now see what you did. Please change the larger title "Understand each step" to say "Step-by-Step Explanation" and the "Practice the reasoning" title to say "Practice a Problem"
+
+**Summary of response:** Changed the explanation and practice section titles to the requested wording and removed the redundant explanatory subtitle beneath each title.
+**Files changed:** `index.html`, `prompt-logs/KinseyHutchings.md`
