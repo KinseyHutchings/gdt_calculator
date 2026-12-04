@@ -156,3 +156,10 @@
 
 **Summary of response:** Updated the explanation and practice section subtitles to the requested wording.
 **Files changed:** `index.html`, `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-04 09:46 (local time)
+**Prompt:**
+> I don't see that the subtitles were changed. Please make those changes and display the browser with those changes when you're finished.
+
+**Summary of response:** Confirmed the requested subtitle text is already in the current HTML, then reopened the latest local page so the changes are visible in the browser.
+**Files changed:** `prompt-logs/KinseyHutchings.md`
