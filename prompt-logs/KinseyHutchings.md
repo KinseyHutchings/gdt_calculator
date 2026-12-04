@@ -149,3 +149,10 @@
 
 **Summary of response:** Made the method selector and bounded hole-dimension inputs active, with range feedback and a thread-role selector. Kept designation and fastener MMC lookup unavailable because the repository has no authorized, verified thread dataset; no calculations were added.
 **Files changed:** `index.html`, `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-04 09:43 (local time)
+**Prompt:**
+> Change the "Understand each step" subtitle to say "Step-by-Step Explanation". Also change "Practice the reasoning" subtitle to say "Practice Problem"
+
+**Summary of response:** Updated the explanation and practice section subtitles to the requested wording.
+**Files changed:** `index.html`, `prompt-logs/KinseyHutchings.md`
