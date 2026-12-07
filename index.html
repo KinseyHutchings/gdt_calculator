@@ -630,8 +630,8 @@
       </nav>
 
       <div class="sidebar-note">
-        <strong>Thread lookup pending</strong>
-        <p>Hole inputs are active. Thread designations and the fastener MMC value require an authorized, verified data source.</p>
+        <strong>Fastener size lookup</strong>
+        <p>Choose an external fastener in Setup to fill in its diameter from the course table.</p>
       </div>
       <div class="profile">
         <span class="avatar" aria-hidden="true">ST</span>
@@ -713,7 +713,7 @@
         <div class="section-heading">
           <div>
             <h2 id="setup-title">Problem setup</h2>
-            <p class="section-subtitle">Choose a method, enter hole dimensions, and review thread lookup availability.</p>
+            <p class="section-subtitle">Choose a fastener and calculation method, then enter the hole dimensions.</p>
           </div>
           <span class="pill">Example fixture</span>
         </div>
@@ -753,11 +753,11 @@
                   <p class="field-hint" id="basic-hole-hint">Allowed: 0.0001 in to 6.0000 in, step 0.0001 in.</p>
                 </div>
                 <div class="field">
-                  <label for="fastener-designation">External fastener designation</label>
-                  <select class="control" id="fastener-designation" name="fastener-designation" disabled aria-describedby="fastener-designation-hint">
-                    <option value="">Unavailable — source verification pending</option>
+                  <label for="fastener-designation">External fastener size</label>
+                  <select class="control" id="fastener-designation" name="fastener-designation" required aria-describedby="fastener-designation-hint">
+                    <option value="">Choose a fastener size</option>
                   </select>
-                  <p class="field-hint" id="fastener-designation-hint">Complete size, TPI, series, and class options require a verified external-thread dataset.</p>
+                  <p class="field-hint" id="fastener-designation-hint">Each designation includes size, threads per inch, series, and external thread class.</p>
                 </div>
                 <div class="field">
                   <label for="internal-designation">Internal threaded-hole designation</label>
@@ -769,9 +769,10 @@
                 <div class="field">
                   <label for="fastener">External fastener MMC, F</label>
                   <div class="input-wrap">
-                    <input class="control" id="fastener" name="fastener-mmc" type="text" value="Unavailable" readonly aria-describedby="fastener-hint">
+                    <input class="control" id="fastener" name="fastener-mmc" type="text" placeholder="Choose a size above" readonly aria-describedby="fastener-hint">
+                    <span class="unit">in</span>
                   </div>
-                  <p class="field-hint" id="fastener-hint">Read-only; populated from the external designation's verified source row when available.</p>
+                  <p class="field-hint" id="fastener-hint">For this exercise, F is the highlighted diameter beside the nominal thread size on slide 5.</p>
                 </div>
                 <div class="field">
                   <label for="upper-dev">Upper hole deviation magnitude</label>
@@ -792,13 +793,13 @@
                   <p class="field-hint" id="lower-dev-hint">Magnitude must be less than the basic diameter; minimum hole limit must remain positive.</p>
                 </div>
                 <div class="field full">
-                  <label for="thread-status">Thread data status</label>
-                  <output class="control status-control" id="thread-status" aria-live="polite">External and internal thread lookups are unavailable — authorized source, reuse permission, and fastener MMC mapping are not yet documented.</output>
+                  <label for="thread-status">Fastener lookup</label>
+                  <output class="control status-control" id="thread-status" aria-live="polite">Choose a size to see its diameter.</output>
                 </div>
               </div>
               <div class="form-note" role="note">
                 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5m0-8h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                <span>Thread lookup stays unavailable until the data source and the meaning of <strong>F</strong> are verified. No nominal major diameter is substituted for <strong>F</strong>.</span>
+                <span>Source: “Thread Size Standardization,” slide 5 of <em>GD&amp;T Hole Positional Tolerance Calculator</em>, citing ASME B1.1-2003.</span>
               </div>
               <div class="form-actions">
                 <span class="field-hint">The result preview remains a fixed reference fixture and will not change with these inputs.</span>
@@ -873,7 +874,7 @@
               </tbody>
             </table>
           </div>
-          <div class="result-context"><strong>Source status:</strong> The arithmetic shown is the supplied reference example. The fastener value is not linked to an authorized thread lookup; this preview does not indicate that the app can currently calculate from a designation.</div>
+          <div class="result-context"><strong>Worked example</strong> · This preview uses the answer sheet's #2 fastener (0.0860 in) regardless of the size selected in Setup.</div>
         </div>
       </section>
 
@@ -896,7 +897,7 @@
               <div class="explain-number">NEXT</div>
               <h3>Find the available budget</h3>
               <div class="formula">A = H − F</div>
-              <p>For this fixture: 0.118 in − 0.086 in = 0.032 in. The value F requires a verified source and diameter definition.</p>
+              <p>For this example: 0.118 in − 0.086 in = 0.032 in. The #2 row on slide 5 supplies F.</p>
             </article>
             <article class="explain-card">
               <div class="explain-number">THEN</div>
@@ -907,7 +908,7 @@
           </div>
           <div class="assumption">
             <span aria-hidden="true">ⓘ</span>
-            <span><strong>Model boundary:</strong> This walkthrough illustrates the answer-sheet method only. Fixed and floating conditions, the physical assembly constraints, and fastener MMC lookup remain subject to engineering verification.</span>
+            <span><strong>Model boundary:</strong> This walkthrough uses the course table and the answer sheet's simplified assembly assumptions.</span>
           </div>
         </div>
       </section>
@@ -960,6 +961,36 @@
     const upperDeviation = document.querySelector("#upper-dev");
     const lowerDeviation = document.querySelector("#lower-dev");
     const inputFeedback = document.querySelector("#input-feedback");
+    const fastenerSize = document.querySelector("#fastener-designation");
+    const fastenerDiameter = document.querySelector("#fastener");
+
+    // Slide 5, highlighted values in "Nominal Thread Size, D (Ø in)".
+    // Each size/series entry spans both external thread classes in the table.
+    const slideFasteners = [
+      ["#0-80 UNF", "0.0600"], ["#2-56 UNC", "0.0860"],
+      ["#4-40 UNC", "0.1120"], ["#6-32 UNC", "0.1380"],
+      ["#8-32 UNC", "0.1640"], ["#10-32 UNF", "0.1900"],
+      ["1/4-20 UNC", "0.2500"], ["1/4-28 UNF", "0.2500"],
+      ["5/16-24 UNF", "0.3125"], ["3/8-16 UNC", "0.3750"],
+      ["3/8-24 UNF", "0.3750"]
+    ];
+    for (const [thread, diameter] of slideFasteners) {
+      for (const threadClass of ["2A", "3A"]) {
+        const designation = thread + "-" + threadClass;
+        const option = new Option(designation, designation);
+        option.dataset.diameter = diameter;
+        fastenerSize.add(option);
+      }
+    }
+
+    function updateFastener() {
+      const selected = fastenerSize.selectedOptions[0];
+      fastenerDiameter.value = selected.dataset.diameter || "";
+      threadStatus.value = fastenerDiameter.value
+        ? selected.text + " · F = " + fastenerDiameter.value + " in"
+        : "Choose a size to see its diameter.";
+      inputFeedback.textContent = "";
+    }
 
     function updateDimensionLimits() {
       if (!basicHole.value || !Number.isFinite(Number(basicHole.value))) {
@@ -994,10 +1025,20 @@
         return;
       }
 
-      inputFeedback.textContent = "Method and hole dimensions are within their allowed ranges. Thread lookup is unavailable, so no calculation was performed.";
+      const holeMmcUnits = Math.round(basicHole.value * 10000) - Math.round(lowerDeviation.value * 10000);
+      const fastenerUnits = Math.round(fastenerDiameter.value * 10000);
+      if (fastenerUnits > holeMmcUnits) {
+        inputFeedback.textContent = "The fastener is larger than the minimum hole. Choose a smaller fastener or increase the minimum hole diameter.";
+      } else if (fastenerUnits === holeMmcUnits) {
+        inputFeedback.textContent = "No clearance budget remains (0.0000 in).";
+      } else {
+        inputFeedback.textContent = "The selected fastener fits within the minimum hole diameter.";
+      }
     });
 
     methodSelect.addEventListener("change", updateMethodDescription);
+    fastenerSize.addEventListener("change", updateFastener);
+    updateFastener();
     updateDimensionLimits();
     updateMethodDescription();
   </script>

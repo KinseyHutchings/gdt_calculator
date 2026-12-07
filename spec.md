@@ -58,6 +58,10 @@ claim that the diagrams establish a universal engineering definition.
 
 ## Thread data and fastener MMC
 
+- For the course calculator, use the highlighted values in the **Nominal Thread
+  Size, D (in)** column on slide 5, “Thread Size Standardization,” as `F`.
+  Selecting an external designation fills the read-only field in inches.
+  The two external classes listed for each size and series share this value.
 - The reference cases use ASME B1.1-2003 data to match the supplied
   answer-sheet examples. Before release, document why this edition is used
   rather than a later edition and identify the exact source, edition, table,
@@ -79,12 +83,14 @@ claim that the diagrams establish a universal engineering definition.
 - Populate `F` from the selected external fastener designation using a verified fastener MMC value in the authorized lookup dataset. Show the exact source row and diameter definition. Do not substitute nominal major diameter for `F` unless the verified mapping explicitly defines them as the same.
 - If a designation has no verified `F` mapping, mark it unavailable for calculation. Thread-size comparisons may use only candidates with verified `F` values defined on the same basis as the selected calculation.
 
-Do not mark the engineering verification complete until every item in the release checklist below has supporting evidence. Until then, mark thread-derived `F` values as unavailable and do not claim engineering equivalence to the standard.
+The slide establishes the course lookup for the rows it shows. Additional
+designations require a documented source and mapping before they become
+available. Complete the engineering verification checklist before release.
 
 ### Engineering verification before release
 
 - Record the authorized source, standard edition, table, and data fields for every thread value. Document permission to bundle or access the data.
-- Confirm the answer sheet's exact definition and source for `F`; record the corresponding lookup field and verify the reference values against it. Do not assume nominal major diameter is `F`.
+- Check the implemented slide 5 lookup against the highlighted column and the answer-sheet reference cases.
 - Publish and verify the supported size/TPI/series/class combinations and their lookup values against the selected source.
 - Confirm what physical assembly constraints the project means by fixed and floating. Check that the diagrams represent those constraints and the answer-sheet method.
 
