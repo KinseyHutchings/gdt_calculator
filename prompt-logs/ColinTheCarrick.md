@@ -243,3 +243,10 @@ and also the last suggest Close the engineering source questions
 
 **Summary of response:** Recorded Colin’s approval to push the warning fix and the required prompt log to the team repository’s main branch.
 **Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 16:51 (local time)
+**Prompt:**
+> Earlier you said this "For a first check, select **#2-56 UNC-2A** (`F = 0.0860 in`), enter a **0.1200 in** hole, and use **0.0030 in** upper and **0.0020 in** lower deviation magnitudes. The fixed method should give **0.0128 in** for the clearance hole and **0.0192 in** for the threaded hole. Switch only the method to floating, and each should get **0.0320 in**" I forgot to run this. Will it still be helpful to try this?
+
+**Summary of response:** Confirmed that the first reference case is still useful for checking the fastener lookup, the calculation for both methods, and the visibility of the clearance warning in one walkthrough.
+**Files changed:** prompt-logs/ColinTheCarrick.md
