@@ -723,7 +723,7 @@
             <div class="panel-header">
               <div>
                 <h3 class="panel-title">Define the assembly</h3>
-                <p class="panel-caption">Enter dimensions and select the assembly method. This stage does not calculate results.</p>
+                <p class="panel-caption">Enter dimensions and select the assembly method.</p>
               </div>
               <span class="status"><span class="dot" aria-hidden="true"></span> Inputs active</span>
             </div>
@@ -802,8 +802,8 @@
                 <span>Source: “Thread Size Standardization,” slide 5 of <em>GD&amp;T Hole Positional Tolerance Calculator</em>, citing ASME B1.1-2003.</span>
               </div>
               <div class="form-actions">
-                <span class="field-hint">The result preview remains a fixed reference fixture and will not change with these inputs.</span>
-                <button class="button light small" type="submit">Check input ranges <span aria-hidden="true">→</span></button>
+                <span class="field-hint">Enter the hole dimensions and select a fastener to calculate.</span>
+                <button class="button light small" type="submit">Calculate <span aria-hidden="true">→</span></button>
               </div>
               <p class="form-feedback" id="input-feedback" role="status" aria-live="polite"></p>
             </form>
@@ -842,46 +842,32 @@
       </section>
 
       <section id="results" aria-labelledby="results-title">
-        <div class="section-heading">
-          <div>
-            <h2 id="results-title">Result preview</h2>
-            <p class="section-subtitle">Follow the sample values from the setup above.</p>
-          </div>
-          <a class="quiet-link" href="#explanation">View worked steps <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h3 class="panel-title">Fixed-fastener tolerance budget</h3>
-              <p class="panel-caption">Answer-sheet fixture · values shown for layout demonstration only</p>
-            </div>
-            <span class="pill">Not a live calculation</span>
-          </div>
-          <div class="results-grid" aria-label="Illustrative results in inches">
-            <div class="metric"><div class="metric-label">Hole MMC · H</div><div class="metric-value">0.118<span class="metric-unit">in</span></div></div>
-            <div class="metric"><div class="metric-label">Fastener MMC · F</div><div class="metric-value">0.086<span class="metric-unit">in</span></div></div>
-            <div class="metric"><div class="metric-label">Available · A</div><div class="metric-value">0.032<span class="metric-unit">in</span></div></div>
-            <div class="metric"><div class="metric-label">Tolerance · T1 / T2</div><div class="metric-value">40% / 60%</div></div>
-          </div>
-          <div class="table-wrap" style="margin-top:14px">
+        <div class="section-heading"><div><h2 id="results-title">Calculation results</h2>
+          <p class="section-subtitle">Select a fastener and calculate to see your results.</p></div></div>
+        <div class="panel" id="calculation-results" hidden aria-live="polite">
+          <h3 class="panel-title" id="result-method"></h3>
+          <p class="panel-caption" id="result-designation"></p>
+          <div class="table-wrap">
             <table>
-              <thead>
-                <tr><th scope="col">Feature</th><th scope="col">Allocation</th><th scope="col">Tolerance</th><th scope="col">Reference</th></tr>
-              </thead>
+              <thead><tr><th scope="col">Value</th><th scope="col">Result</th></tr></thead>
               <tbody>
-                <tr><td><strong>Clearance hole · T1</strong></td><td>40%</td><td>0.0128 in</td><td class="tag-muted">Answer-sheet fixture</td></tr>
-                <tr><td><strong>Threaded hole · T2</strong></td><td>60%</td><td>0.0192 in</td><td class="tag-muted">Answer-sheet fixture</td></tr>
+                <tr><td>Minimum hole diameter · H</td><td id="result-h"></td></tr>
+                <tr><td>Maximum hole diameter</td><td id="result-max"></td></tr>
+                <tr><td>Fastener diameter · F</td><td id="result-f"></td></tr>
+                <tr><td>Available tolerance · H − F</td><td id="result-a"></td></tr>
+                <tr><td>Clearance hole · T1</td><td id="result-t1"></td></tr>
+                <tr><td>Threaded hole · T2</td><td id="result-t2"></td></tr>
               </tbody>
             </table>
           </div>
-          <div class="result-context"><strong>Worked example</strong> · This preview uses the answer sheet's #2 fastener (0.0860 in) regardless of the size selected in Setup.</div>
+          <p class="result-context" id="result-summary"></p>
+          <p class="result-context" id="result-warning"></p>
         </div>
       </section>
-
       <section id="explanation" aria-labelledby="explanation-title">
         <div class="section-heading">
           <div>
-            <h2 id="explanation-title">Step-by-Step Explanation</h2>
+            <h2 id="explanation-title">Step-by-Step Explanation · Worked example</h2>
           </div>
           <span class="pill">Step-by-step</span>
         </div>
@@ -948,7 +934,7 @@
 
       <footer class="footer">
         <span><strong>GDT Calculator</strong> · Educational mockup · Not an engineering approval tool</span>
-        <span>Responsive layout preview · No calculations are performed</span>
+        <span>Educational calculator</span>
       </footer>
     </main>
   </div>
@@ -963,6 +949,7 @@
     const inputFeedback = document.querySelector("#input-feedback");
     const fastenerSize = document.querySelector("#fastener-designation");
     const fastenerDiameter = document.querySelector("#fastener");
+    const results = document.querySelector("#calculation-results");
 
     // Slide 5, highlighted values in "Nominal Thread Size, D (Ø in)".
     // Each size/series entry spans both external thread classes in the table.
@@ -990,6 +977,7 @@
         ? selected.text + " · F = " + fastenerDiameter.value + " in"
         : "Choose a size to see its diameter.";
       inputFeedback.textContent = "";
+      results.hidden = true;
     }
 
     function updateDimensionLimits() {
@@ -1014,6 +1002,7 @@
 
     setupForm.addEventListener("input", () => {
       updateDimensionLimits();
+      results.hidden = true;
       inputFeedback.textContent = "";
     });
 
@@ -1025,16 +1014,34 @@
         return;
       }
 
-      const holeMmcUnits = Math.round(basicHole.value * 10000) - Math.round(lowerDeviation.value * 10000);
-      const fastenerUnits = Math.round(fastenerDiameter.value * 10000);
-      if (fastenerUnits > holeMmcUnits) {
+      const basic = Math.round(Number(basicHole.value) * 10000);
+      const upper = Math.round(Number(upperDeviation.value) * 10000);
+      const lower = Math.round(Number(lowerDeviation.value) * 10000);
+      const fastener = Math.round(Number(fastenerDiameter.value) * 10000);
+      const hole = basic - lower;
+      const available = hole - fastener;
+      if (available < 0) {
+        results.hidden = true;
         inputFeedback.textContent = "The fastener is larger than the minimum hole. Choose a smaller fastener or increase the minimum hole diameter.";
-      } else if (fastenerUnits === holeMmcUnits) {
-        inputFeedback.textContent = "No clearance budget remains (0.0000 in).";
-      } else {
-        inputFeedback.textContent = "The selected fastener fits within the minimum hole diameter.";
+        return;
       }
-    });
+
+      const fixed = methodSelect.value === "fixed";
+      const inches = units => (units / 10000).toFixed(6).replace(/(\.\d{4})0{1,2}$/, "$1") + " in";
+      document.querySelector("#result-method").textContent = fixed ? "Fixed-fastener tolerance budget" : "Floating-fastener tolerance budget";
+      document.querySelector("#result-designation").textContent = fastenerSize.value + " · F from the slide 5 nominal thread size column";
+      document.querySelector("#result-h").textContent = inches(hole);
+      document.querySelector("#result-max").textContent = inches(basic + upper);
+      document.querySelector("#result-f").textContent = inches(fastener);
+      document.querySelector("#result-a").textContent = inches(available);
+      document.querySelector("#result-t1").textContent = inches(available * (fixed ? 0.4 : 1));
+      document.querySelector("#result-t2").textContent = inches(available * (fixed ? 0.6 : 1));
+      document.querySelector("#result-summary").textContent = fixed
+        ? "T1 is 40% of the available tolerance for the clearance hole. T2 is 60% for the threaded hole."
+        : "The clearance hole and threaded hole each receive the full available tolerance.";
+      document.querySelector("#result-warning").textContent = available === 0 ? "No clearance budget remains (0.0000 in)." : "";
+      inputFeedback.textContent = available === 0 ? "No clearance budget remains (0.0000 in)." : "Calculation complete. See the results below.";
+      results.hidden = false;    });
 
     methodSelect.addEventListener("change", updateMethodDescription);
     fastenerSize.addEventListener("change", updateFastener);

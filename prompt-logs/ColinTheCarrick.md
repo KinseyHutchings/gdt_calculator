@@ -193,3 +193,10 @@ and also the last suggest Close the engineering source questions
 
 **Summary of response:** Renamed the clearance-hole input label in the app.
 **Files changed:** index.html; prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 16:12 (local time)
+**Prompt:**
+> Now build stage 3 and provide me a list of things to look at afterwards
+
+**Summary of response:** Built the Stage 3 fixed and floating calculator with hole limits, available tolerance, allocated tolerances, and invalid or zero-clearance handling. Verified the four fixed reference cases, floating reference case, and invalid and zero-clearance behavior in Edge and provided a review checklist.
+**Files changed:** index.html; prompt-logs/ColinTheCarrick.md
