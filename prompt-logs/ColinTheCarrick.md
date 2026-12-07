@@ -250,3 +250,10 @@ and also the last suggest Close the engineering source questions
 
 **Summary of response:** Confirmed that the first reference case is still useful for checking the fastener lookup, the calculation for both methods, and the visibility of the clearance warning in one walkthrough.
 **Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 16:54 (local time)
+**Prompt:**
+> Both work!
+
+**Summary of response:** Recorded Colin's confirmation that the fixed and floating Stage 3 reference checks both passed in the app.
+**Files changed:** prompt-logs/ColinTheCarrick.md
