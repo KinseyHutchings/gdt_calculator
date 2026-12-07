@@ -1,0 +1,41 @@
+<div id="fastener-fit">
+  <h3>Looking straight down into the hole</h3>
+  <svg viewBox="0 0 320 299" style="width:100%;max-width:390px;display:block;margin:auto" role="img" aria-labelledby="fit-title fit-desc">
+    <title id="fit-title">A fastener inside a clearance hole</title>
+    <desc id="fit-desc">The outer circle is a hole 0.118 inches across. The inner disk is a fastener 0.086 inches across. Moving the fastener changes the gaps on either side.</desc>
+    <g stroke="currentColor" stroke-width="1" fill="none">
+      <path d="M42 34H278 M42 29v10 M278 29v10 M42 44v108 M278 44v108" />
+    </g>
+    <text x="160" y="23" text-anchor="middle" fill="currentColor">Hole · H = 0.118 in</text>
+    <circle cx="160" cy="162" r="118" fill="var(--background)" stroke="currentColor"/>
+    <g id="fit-disk">
+      <circle cx="160" cy="162" r="86" fill="color-mix(in srgb,var(--viz-series-1) 28%,var(--background))" stroke="var(--viz-series-1)"/>
+      <path d="M74 162h172 M74 157v10 M246 157v10" fill="none" stroke="currentColor"/>
+      <g text-anchor="middle" fill="currentColor">
+        <text x="160" y="148">Fastener</text>
+        <text x="160" y="187">F = 0.086 in</text>
+      </g>
+    </g>
+  </svg>
+  <label class="form-label" for="fit-slide">Move the fastener sideways</label>
+  <input class="form-range" type="range" id="fit-slide" min="-16" max="16" value="0" aria-valuetext="Centered">
+  <output id="fit-gaps" class="tabular-nums" for="fit-slide" aria-live="polite">Left gap 0.016 in · Right gap 0.016 in</output>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('fastener-fit');
+  const slider = root.querySelector('#fit-slide');
+  function draw(offset) {
+    if (!Number.isInteger(offset) || Math.abs(offset) > 16) return;
+    slider.value = String(offset);
+    root.querySelector('#fit-disk').setAttribute('transform', 'translate(' + (2 * offset) + ' 0)');
+    const gaps = 'Left gap ' + ((16 + offset) / 1000).toFixed(3) + ' in · Right gap ' + ((16 - offset) / 1000).toFixed(3) + ' in';
+    root.querySelector('#fit-gaps').value = gaps;
+    slider.setAttribute('aria-valuetext', gaps);
+  }
+  draw(window.openai?.widgetState?.privateContent?.offset ?? 0);
+  slider.addEventListener('input', () => draw(Number(slider.value)));
+  slider.addEventListener('change', () => window.openai?.setWidgetState?.({privateContent:{offset:Number(slider.value)}})?.catch(() => {}));
+  window.addEventListener('openai:set_globals', e => draw(e.detail?.globals?.widgetState?.privateContent?.offset));
+})();
+</script>
