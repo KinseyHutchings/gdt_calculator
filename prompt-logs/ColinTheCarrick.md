@@ -229,3 +229,10 @@ and also the last suggest Close the engineering source questions
 
 **Summary of response:** Confirmed the exact title of the Stage 3 commit.
 **Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 16:25 (local time)
+**Prompt:**
+> Hide the box whenever there’s no warning.
+
+**Summary of response:** Hid the zero-clearance warning box when its message is empty so it takes up space only when a warning appears.
+**Files changed:** index.html; prompt-logs/ColinTheCarrick.md
