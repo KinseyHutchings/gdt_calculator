@@ -165,3 +165,31 @@ and also the last suggest Close the engineering source questions
 
 **Summary of response:** Read the highlighted nominal diameters directly from slide five and connected the external fastener selector to the read-only F field. Documented the course mapping and updated the input range check to use the selected diameter.
 **Files changed:** index.html; spec.md; prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 15:45 (local time)
+**Prompt:**
+> Now using the same table, when the selected F value is chosen, select from the associated auto fill The upper hole deviation magnitude and the lower hole deviation magnitude with the values found in the same row as the user selected F value. Before doing any work tell me how you interpret this?
+
+**Summary of response:** Explained that the selected thread designation would supply F and both deviation fields. Asked which columns or source should supply clearance-hole deviations, since slide five shows thread diameter limits and the answer sheet gives separate hole deviations.
+**Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 15:48 (local time)
+**Prompt:**
+> Let's hold off on doing that right now.
+
+**Summary of response:** Deferred the proposed hole-deviation autofill at Colin's request. Both deviation fields remain manual.
+**Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 15:49 (local time)
+**Prompt:**
+> Perfect, is there anything you need cleared up before I proceed to build the next stage?
+
+**Summary of response:** Confirmed that Stage 3 can proceed with the existing fastener lookup and manually entered hole deviations. Suggested using the existing form button to calculate results and checking both methods against the first worked example.
+**Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 15:52 (local time)
+**Prompt:**
+> Before we start one thing, change on the app where it says "Clearance-hole basic diameter" to "Clearance-hole Nominal Diameter"
+
+**Summary of response:** Renamed the clearance-hole input label in the app.
+**Files changed:** index.html; prompt-logs/ColinTheCarrick.md
