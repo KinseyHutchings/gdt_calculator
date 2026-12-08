@@ -308,3 +308,10 @@ and also the last suggest Close the engineering source questions
 
 **Summary of response:** Canceled the Stage 5 build before making any app changes.
 **Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 17:20 (local time)
+**Prompt:**
+> Build stage 4
+
+**Summary of response:** Built the live worked explanation, fixed and floating assembly sketches, and thread-size comparison using the same tolerance calculation as the results. Verified the reference calculations, comparison rules, and phone layout in Edge.
+**Files changed:** index.html; prompt-logs/ColinTheCarrick.md

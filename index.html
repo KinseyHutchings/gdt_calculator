@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f6f2">
-  <meta name="description" content="A responsive mockup for a GD&T fastener-clearance learning app.">
-  <title>GDT Calculator — Learning mockup</title>
+  <meta name="description" content="An educational GD&T calculator for fixed and floating fastener problems.">
+  <title>GDT Calculator</title>
   <style>
     :root {
       color-scheme: light;
@@ -400,7 +400,13 @@
         #f7faf7;
       background-size: 18px 18px;
     }
-    .quick-visual svg { width: min(100%, 235px); height: auto; }
+    .quick-visual svg { width: min(100%, 320px); height: auto; }
+    #assembly-figure[data-method="fixed"] .floating-section,
+    #assembly-figure[data-method="floating"] .fixed-section { display: none; }
+    .section-allocation { margin: 12px 0; display: grid; gap: 8px; }
+    .section-allocation p { margin: 0 0 4px; font-size: 11px; }
+    .allocation-track { height: 5px; border-radius: 4px; background: #e3ede8; }
+    .allocation-track span { display: block; height: 100%; border-radius: inherit; background: var(--teal); }
     .quick-links { display: grid; gap: 8px; margin-top: 4px; }
     .quick-link {
       display: flex;
@@ -446,14 +452,17 @@
     th { padding: 9px 10px; color: #77868a; font-size: 9px; font-weight: 740; white-space: nowrap; }
     td { padding: 11px 10px; border-top: 1px solid #edf1ee; color: #354d53; font-size: 10px; white-space: nowrap; }
     td strong { color: var(--ink); font-size: 11px; }
+    .selected-fastener { background: #edf6f1; font-weight: 700; }
     .tag-muted { color: #765437; }
 
     .explain-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
     .explain-card { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcfa; }
-    .explain-number { color: #87aaa0; font-size: 10px; font-weight: 790; letter-spacing: .08em; }
     .explain-card h3 { margin: 9px 0 6px; font-size: 12px; }
     .formula { display: inline-block; margin: 1px 0 7px; color: var(--teal-dark); font-size: 12px; font-weight: 760; }
     .explain-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .explain-card p + p { margin-top: 7px; }
+    .explain-terms { margin-top: 14px; font-size: 12px; line-height: 1.55; }
+    .explain-terms p { margin: 7px 0; }
     .assumption {
       margin-top: 12px;
       padding: 13px 15px;
@@ -506,10 +515,10 @@
       .main { padding-inline: 25px; }
       .hero { grid-template-columns: minmax(0, 1.2fr) minmax(170px, .8fr); }
       .content-grid { grid-template-columns: minmax(0, 1fr); }
-      .quick-card { display: none; }
     }
 
     @media (max-width: 700px) {
+      #section-view, #explanation, #comparison { scroll-margin-top: 105px; }
       .shell { display: block; padding-bottom: 69px; }
       .sidebar {
         position: sticky;
@@ -646,7 +655,6 @@
     <main class="main">
       <div class="topbar">
         <div class="crumbs">Workspace <span aria-hidden="true">/</span> <strong>Overview</strong></div>
-        <div class="mockup-tag"><span class="dot" aria-hidden="true"></span> Stage-two inputs</div>
       </div>
 
       <section id="home" aria-labelledby="welcome-title">
@@ -716,7 +724,6 @@
             <h2 id="setup-title">Problem setup</h2>
             <p class="section-subtitle">Choose a fastener and calculation method, then enter the hole dimensions.</p>
           </div>
-          <span class="pill">Example fixture</span>
         </div>
 
         <div class="content-grid">
@@ -810,29 +817,53 @@
             </form>
           </div>
 
-          <aside class="panel quick-card" aria-label="Section view preview">
+          <aside class="panel quick-card" id="section-view" aria-labelledby="assembly-title">
             <div class="panel-header">
               <div>
-                <h3 class="panel-title">Assembly at a glance</h3>
-                <p class="panel-caption">Illustrative section view</p>
+                <h3 class="panel-title" id="assembly-title"></h3>
+                <p class="panel-caption">Course assembly sketch from slide 2 · Not to scale</p>
               </div>
             </div>
             <div class="quick-visual">
-              <svg viewBox="0 0 250 155" role="img" aria-labelledby="section-title section-desc">
-                <title id="section-title">Section view of a clearance hole and fastener</title>
-                <desc id="section-desc">A fastener is shown inside a clearance hole with an offset tolerance zone around the nominal axis.</desc>
+              <svg id="assembly-figure" data-method="fixed" viewBox="0 0 300 173" role="img" aria-labelledby="section-title" aria-describedby="section-desc">
+                <title id="section-title">Fastener assembly section</title>
+                <desc id="section-desc"></desc>
                 <defs>
                   <pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="7" stroke="#aac0b7" stroke-width="2"/></pattern>
                 </defs>
-                <path d="M34 30h68v95H34zM148 30h68v95h-68z" fill="url(#hatch)" stroke="#66827a" stroke-width="1.5"/>
-                <path d="M102 30v95m46-95v95" stroke="#cf7540" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <rect x="119" y="20" width="13" height="116" rx="6.5" fill="#55717a"/>
-                <rect x="112" y="20" width="27" height="10" rx="2" fill="#375560"/>
-                <circle cx="125" cy="78" r="18" stroke="#16806e" stroke-width="1.5" stroke-dasharray="3 3"/>
-                <path d="M125 54v48m-24-24h48" stroke="#16806e" stroke-width="1" opacity=".65"/>
-                <path d="M41 137h62m45 0h62" stroke="#617c75" stroke-width="1"/>
-                <text x="125" y="151" fill="#53696e" font-size="8" text-anchor="middle" font-family="system-ui,sans-serif">Clearance and tolerance zone (not to scale)</text>
+                <g fill="url(#hatch)" stroke="#66827a" stroke-width="1.5">
+                  <path d="M21 44h108v35H21z M171 44h108v35H171z"/>
+                  <path class="fixed-section" d="M21 83h118v42H21z M161 83h118v42H161z"/>
+                  <path class="floating-section" d="M21 83h108v42H21z M171 83h108v42H171z"/>
+                </g>
+                <g fill="#375560">
+                  <rect x="122" y="32" width="56" height="12" rx="2"/>
+                  <rect class="fixed-section" x="140" y="44" width="20" height="79"/>
+                  <rect class="floating-section" x="140" y="44" width="20" height="109"/>
+                  <path class="floating-section" d="M125 126h50l5 8-5 8h-50l-5-8z"/>
+                </g>
+                <path d="M140 88h20m-20 5h20m-20 5h20m-20 5h20m-20 5h20m-20 5h20m-20 5h20" stroke="#a9c9cd"/>
+                <path d="M150 14v144" stroke="#cf7540" stroke-dasharray="5 4" stroke-width="1.4"/>
+                <g fill="none" stroke="#66827a">
+                  <path d="M115 25h12l6 30 M205 25h-19l-12 11 M158 158h16"/>
+                  <path class="fixed-section" d="M115 151h16l8-39"/>
+                  <path class="floating-section" d="M115 151h4l12-18"/>
+                </g>
+                <g fill="#274c4d" font-size="13" font-family="system-ui,sans-serif">
+                  <text x="22" y="28">Clearance hole</text>
+                  <text x="209" y="28">Fastener</text>
+                  <text x="20" y="155">Threaded hole</text>
+                  <text x="179" y="162">Nominal axis</text>
+                </g>
               </svg>
+            </div>
+            <p class="panel-caption" id="assembly-description"></p>
+            <div id="assembly-results" hidden>
+              <p class="panel-caption" id="assembly-dimensions"></p>
+              <div class="section-allocation" role="group" aria-label="Diametral position tolerance zones">
+                <div><p id="assembly-t1"></p><div class="allocation-track" aria-hidden="true"><span id="assembly-bar-t1"></span></div></div>
+                <div><p id="assembly-t2"></p><div class="allocation-track" aria-hidden="true"><span id="assembly-bar-t2"></span></div></div>
+              </div>
             </div>
             <div class="quick-links">
               <a class="quick-link" href="#explanation"><span>See how the equations work</span><span aria-hidden="true">→</span></a>
@@ -844,7 +875,7 @@
 
       <section id="results" aria-labelledby="results-title">
         <div class="section-heading"><div><h2 id="results-title">Calculation results</h2>
-          <p class="section-subtitle">Select a fastener and calculate to see your results.</p></div></div>
+          <p class="section-subtitle" id="results-prompt">Select a fastener and calculate to see your results.</p></div></div>
         <div class="panel" id="calculation-results" hidden aria-live="polite">
           <h3 class="panel-title" id="result-method"></h3>
           <p class="panel-caption" id="result-designation"></p>
@@ -863,40 +894,72 @@
           </div>
           <p class="result-context" id="result-summary"></p>
           <p class="result-context" id="result-warning"></p>
+          <div class="quick-links">
+            <a class="quick-link" href="#comparison"><span>Compare supported thread sizes</span><span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
       <section id="explanation" aria-labelledby="explanation-title">
         <div class="section-heading">
           <div>
-            <h2 id="explanation-title">Step-by-Step Explanation · Worked example</h2>
+            <h2 id="explanation-title">Step-by-step explanation</h2>
+            <p class="section-subtitle" id="explanation-prompt">Calculate a setup to see your values in each equation.</p>
           </div>
-          <span class="pill">Step-by-step</span>
+          <a class="quiet-link" href="#section-view">View assembly section <span aria-hidden="true">→</span></a>
         </div>
-        <div class="panel">
+        <div class="panel" id="worked-explanation" hidden>
           <div class="explain-grid">
             <article class="explain-card">
-              <div class="explain-number">FIRST</div>
-              <h3>Find hole MMC</h3>
-              <div class="formula">H = basic − lower deviation</div>
-              <p>For this fixture: 0.120 in − 0.002 in = 0.118 in. The upper deviation sets the maximum hole limit, but does not change H in this method.</p>
+              <h3>Find the hole limits</h3>
+              <div class="formula">H = nominal diameter − lower deviation</div>
+              <p id="explain-hole-min"></p>
+              <p id="explain-hole-max"></p>
             </article>
             <article class="explain-card">
-              <div class="explain-number">NEXT</div>
               <h3>Find the available budget</h3>
               <div class="formula">A = H − F</div>
-              <p>For this example: 0.118 in − 0.086 in = 0.032 in. The #2 row on slide 5 supplies F.</p>
+              <p id="explain-budget"></p>
+              <p id="explain-source"></p>
             </article>
             <article class="explain-card">
-              <div class="explain-number">THEN</div>
-              <h3>Apply the fixed split</h3>
-              <div class="formula">T1 = 40% · A &nbsp; T2 = 60% · A</div>
-              <p>Clearance hole: 0.0128 in. Threaded hole: 0.0192 in. These diametral tolerance values are not radial offsets.</p>
+              <h3>Allocate the tolerance</h3>
+              <div class="formula" id="explain-allocation"></div>
+              <p id="explain-t1"></p>
+              <p id="explain-t2"></p>
+              <p id="explain-radial"></p>
             </article>
           </div>
+          <details class="explain-terms">
+            <summary>What the terms mean</summary>
+            <p><strong>MMC</strong> means maximum material condition. The smallest allowed hole, <strong>H</strong>, leaves the most material in the plate. <strong>F</strong> is the fastener size used by the course method.</p>
+            <p>The <strong>nominal hole diameter</strong> is the starting size. The lower and upper deviations give the minimum and maximum diameters. The minimum hole sets the worst case for clearance.</p>
+            <p>The <strong>major diameter</strong> is measured across the outer thread crests of a fastener. The <strong>pitch diameter</strong> is measured where the thread ridge and groove have equal widths. <strong>TPI</strong> means threads per inch.</p>
+            <p><strong>A</strong> is the diametral clearance available after subtracting the fastener size. <strong>T1</strong> and <strong>T2</strong> are the diameters of the position tolerance zones for the clearance hole and the threaded-hole feature in the course model.</p>
+          </details>
           <div class="assumption">
             <span aria-hidden="true">ⓘ</span>
-            <span><strong>Model boundary:</strong> This walkthrough uses the course table and the answer sheet's simplified assembly assumptions.</span>
+            <span>The course model assumes rigid parts, cylindrical features, and a common nominal axis. It uses the answer sheet's feature labels and allocation rules.</span>
           </div>
+        </div>
+      </section>
+
+      <section id="comparison" aria-labelledby="comparison-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="comparison-title">Thread-size comparison</h2>
+            <p class="section-subtitle" id="comparison-prompt">Calculate a setup to compare fasteners using the same hole and method.</p>
+          </div>
+        </div>
+        <div class="panel" id="comparison-results" hidden>
+          <p class="panel-caption" id="comparison-context"></p>
+          <p class="panel-caption">F comes from the highlighted nominal thread size column on slide 5 of the course deck. The slide cites ASME B1.1-2003.</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Supported fastener comparison">
+            <table>
+              <thead><tr><th scope="col">External designation</th><th scope="col">F</th><th scope="col">Available · A</th><th scope="col">Clearance hole · T1</th><th scope="col">Threaded hole · T2</th></tr></thead>
+              <tbody id="comparison-rows"></tbody>
+            </table>
+          </div>
+          <p class="panel-caption" id="comparison-status"></p>
         </div>
       </section>
 
@@ -934,8 +997,7 @@
       </section>
 
       <footer class="footer">
-        <span><strong>GDT Calculator</strong> · Educational mockup · Not an engineering approval tool</span>
-        <span>Educational calculator</span>
+        <span><strong>GDT Calculator</strong> · Educational calculator · Not an engineering approval tool</span>
       </footer>
     </main>
   </div>
@@ -951,6 +1013,13 @@
     const fastenerSize = document.querySelector("#fastener-designation");
     const fastenerDiameter = document.querySelector("#fastener");
     const results = document.querySelector("#calculation-results");
+    const resultsPrompt = document.querySelector("#results-prompt");
+    const assemblyFigure = document.querySelector("#assembly-figure");
+    const assemblyResults = document.querySelector("#assembly-results");
+    const workedExplanation = document.querySelector("#worked-explanation");
+    const explanationPrompt = document.querySelector("#explanation-prompt");
+    const comparisonResults = document.querySelector("#comparison-results");
+    const comparisonPrompt = document.querySelector("#comparison-prompt");
 
     // Slide 5, highlighted values in "Nominal Thread Size, D (Ø in)".
     // Each size/series entry spans both external thread classes in the table.
@@ -962,23 +1031,63 @@
       ["5/16-24 UNF", "0.3125"], ["3/8-16 UNC", "0.3750"],
       ["3/8-24 UNF", "0.3750"]
     ];
-    for (const [thread, diameter] of slideFasteners) {
-      for (const threadClass of ["2A", "3A"]) {
-        const designation = thread + "-" + threadClass;
-        const option = new Option(designation, designation);
-        option.dataset.diameter = diameter;
-        fastenerSize.add(option);
-      }
+    const supportedFasteners = slideFasteners.flatMap(([thread, diameter]) =>
+      ["2A", "3A"].map(threadClass => ({ designation: thread + "-" + threadClass, diameter }))
+    );
+    for (const { designation, diameter } of supportedFasteners) {
+      const option = new Option(designation, designation);
+      option.dataset.diameter = diameter;
+      fastenerSize.add(option);
+    }
+
+    function setText(id, value) {
+      document.getElementById(id).textContent = value;
+    }
+
+    function inches(units) {
+      return (units / 10000).toFixed(6).replace(/(\.\d{4})0{1,2}$/, "$1") + " in";
+    }
+
+    // Inputs use whole units of 0.0001 in. Keep fractional units for allocations.
+    function calculateTolerance({ basic, upper, lower, fastener, method }) {
+      const hole = basic - lower;
+      const available = hole - fastener;
+      const fixed = method === "fixed";
+      const t1Percent = fixed ? 40 : 100;
+      const t2Percent = fixed ? 60 : 100;
+      return {
+        hole,
+        maximum: basic + upper,
+        available,
+        t1Percent,
+        t2Percent,
+        t1: available * t1Percent / 100,
+        t2: available * t2Percent / 100
+      };
+    }
+
+    function showCalculation(ready) {
+      results.hidden = !ready;
+      assemblyResults.hidden = !ready;
+      workedExplanation.hidden = !ready;
+      comparisonResults.hidden = !ready;
+      resultsPrompt.hidden = ready;
+      explanationPrompt.hidden = ready;
+      comparisonPrompt.hidden = ready;
+    }
+
+    function clearCalculation() {
+      showCalculation(false);
+      inputFeedback.textContent = "";
     }
 
     function updateFastener() {
       const selected = fastenerSize.selectedOptions[0];
-      fastenerDiameter.value = selected.dataset.diameter || "";
+      fastenerDiameter.value = selected?.dataset.diameter || "";
       threadStatus.value = fastenerDiameter.value
         ? selected.text + " · F = " + fastenerDiameter.value + " in"
         : "Choose a size to see its diameter.";
-      inputFeedback.textContent = "";
-      results.hidden = true;
+      clearCalculation();
     }
 
     function updateDimensionLimits() {
@@ -996,53 +1105,140 @@
     }
 
     function updateMethodDescription() {
-      methodDescription.textContent = methodSelect.value === "fixed"
+      const method = methodSelect.value;
+      const fixed = method === "fixed";
+      methodDescription.textContent = fixed
         ? "The fixed method assigns 40% of the available budget to the clearance hole and 60% to the threaded hole."
         : "The floating method assigns 100% of the available budget to each feature.";
+      assemblyFigure.dataset.method = method;
+      setText("assembly-title", fixed ? "Fixed fastener section" : "Floating fastener section");
+      const assemblyDescription = fixed
+        ? "The screw passes through the upper clearance hole and threads directly into the lower plate."
+        : "The bolt passes through clearance holes in both plates and threads into a separate nut. The holes leave room for the bolt to shift.";
+      setText("assembly-description", assemblyDescription);
+      setText("section-desc", assemblyDescription + " The dashed line shows the nominal axis.");
+      clearCalculation();
+    }
+
+    function renderExplanation(input, result) {
+      const { basic, upper, lower, fastener, designation, method } = input;
+      const { hole, maximum, available, t1Percent, t2Percent, t1, t2 } = result;
+      setText("explain-hole-min", `Minimum · ${inches(basic)} − ${inches(lower)} = ${inches(hole)}.`);
+      setText("explain-hole-max", `Maximum · ${inches(basic)} + ${inches(upper)} = ${inches(maximum)}.`);
+      setText("explain-budget", `${inches(hole)} − ${inches(fastener)} = ${inches(available)}.`);
+      setText("explain-source", `F uses the highlighted nominal thread diameter for ${designation} on slide 5 of the course deck.`);
+      setText("explain-allocation", method === "fixed"
+        ? "The course method divides one clearance budget between the two features."
+        : "The course method gives each feature the full clearance budget.");
+      setText("explain-t1", `Clearance hole · T1 = ${t1Percent}% × ${inches(available)} = ${inches(t1)}.`);
+      setText("explain-t2", `Threaded hole · T2 = ${t2Percent}% × ${inches(available)} = ${inches(t2)}.`);
+      setText("explain-radial", `From the nominal axis to the zone edge is half the diameter: ${inches(t1 / 2)} for T1 and ${inches(t2 / 2)} for T2.`);
+    }
+
+    function renderSection(result) {
+      const { hole, maximum, available, t1Percent, t2Percent, t1, t2 } = result;
+      setText("assembly-dimensions", `Clearance hole limits · ${inches(hole)} to ${inches(maximum)}`);
+      setText("assembly-t1", `Clearance-hole zone · T1 = ${inches(t1)} (${t1Percent}%)`);
+      setText("assembly-t2", `Threaded-hole zone · T2 = ${inches(t2)} (${t2Percent}%)`);
+      document.getElementById("assembly-bar-t1").style.width = available === 0 ? "0%" : t1Percent + "%";
+      document.getElementById("assembly-bar-t2").style.width = available === 0 ? "0%" : t2Percent + "%";
+    }
+
+    function renderComparison(input, result) {
+      const methodName = input.method === "fixed" ? "Fixed fastener" : "Floating fastener";
+      setText("comparison-context", `${methodName} · Minimum hole diameter ${inches(result.hole)}. Sorted by nominal major diameter.`);
+      const rows = document.createDocumentFragment();
+      const unavailable = [];
+      let tooLarge = 0;
+
+      const candidates = [...supportedFasteners].sort((a, b) => Number(a.diameter) - Number(b.diameter));
+      for (const { designation, diameter } of candidates) {
+        const fastener = Math.round(Number(diameter) * 10000);
+        if (!Number.isFinite(fastener) || fastener <= 0) {
+          unavailable.push(designation);
+          continue;
+        }
+
+        const candidate = calculateTolerance({ ...input, fastener });
+        if (candidate.available < 0) {
+          tooLarge++;
+          continue;
+        }
+
+        const row = document.createElement("tr");
+        if (designation === input.designation) {
+          row.className = "selected-fastener";
+          row.setAttribute("aria-current", "true");
+        }
+        const budget = candidate.available === 0 ? "0.0000 in · No clearance" : inches(candidate.available);
+        for (const value of [designation, inches(fastener), budget, inches(candidate.t1), inches(candidate.t2)]) {
+          row.insertCell().textContent = value;
+        }
+        rows.append(row);
+      }
+
+      document.getElementById("comparison-rows").replaceChildren(rows);
+      const notes = [];
+      if (tooLarge > 0) {
+        notes.push(tooLarge === 1 ? "One designation exceeds the minimum hole diameter." : `${tooLarge} designations exceed the minimum hole diameter.`);
+      }
+      if (unavailable.length) notes.push(`No verified F for ${unavailable.join(", ")}.`);
+      setText("comparison-status", notes.join(" "));
     }
 
     setupForm.addEventListener("input", () => {
       updateDimensionLimits();
-      results.hidden = true;
-      inputFeedback.textContent = "";
+      clearCalculation();
     });
 
     setupForm.addEventListener("submit", (event) => {
       event.preventDefault();
       updateDimensionLimits();
+      clearCalculation();
       if (!setupForm.reportValidity()) {
         inputFeedback.textContent = "Correct the highlighted fields using the allowed ranges shown beside them.";
         return;
       }
 
-      const basic = Math.round(Number(basicHole.value) * 10000);
-      const upper = Math.round(Number(upperDeviation.value) * 10000);
-      const lower = Math.round(Number(lowerDeviation.value) * 10000);
-      const fastener = Math.round(Number(fastenerDiameter.value) * 10000);
-      const hole = basic - lower;
-      const available = hole - fastener;
+      const input = {
+        basic: Math.round(Number(basicHole.value) * 10000),
+        upper: Math.round(Number(upperDeviation.value) * 10000),
+        lower: Math.round(Number(lowerDeviation.value) * 10000),
+        fastener: Math.round(Number(fastenerDiameter.value) * 10000),
+        designation: fastenerSize.value,
+        method: methodSelect.value
+      };
+      if (!Number.isFinite(input.fastener) || input.fastener <= 0) {
+        inputFeedback.textContent = "Choose a fastener with a verified MMC diameter.";
+        return;
+      }
+      const result = calculateTolerance(input);
+      const { hole, maximum, available, t1, t2 } = result;
       if (available < 0) {
-        results.hidden = true;
         inputFeedback.textContent = "The fastener is larger than the minimum hole. Choose a smaller fastener or increase the minimum hole diameter.";
         return;
       }
 
-      const fixed = methodSelect.value === "fixed";
-      const inches = units => (units / 10000).toFixed(6).replace(/(\.\d{4})0{1,2}$/, "$1") + " in";
-      document.querySelector("#result-method").textContent = fixed ? "Fixed-fastener tolerance budget" : "Floating-fastener tolerance budget";
-      document.querySelector("#result-designation").textContent = fastenerSize.value + " · F from the slide 5 nominal thread size column";
-      document.querySelector("#result-h").textContent = inches(hole);
-      document.querySelector("#result-max").textContent = inches(basic + upper);
-      document.querySelector("#result-f").textContent = inches(fastener);
-      document.querySelector("#result-a").textContent = inches(available);
-      document.querySelector("#result-t1").textContent = inches(available * (fixed ? 0.4 : 1));
-      document.querySelector("#result-t2").textContent = inches(available * (fixed ? 0.6 : 1));
-      document.querySelector("#result-summary").textContent = fixed
+      const fixed = input.method === "fixed";
+      setText("result-method", fixed ? "Fixed-fastener tolerance budget" : "Floating-fastener tolerance budget");
+      setText("result-designation", input.designation + " · F from the slide 5 nominal thread size column");
+      setText("result-h", inches(hole));
+      setText("result-max", inches(maximum));
+      setText("result-f", inches(input.fastener));
+      setText("result-a", inches(available));
+      setText("result-t1", inches(t1));
+      setText("result-t2", inches(t2));
+      setText("result-summary", fixed
         ? "T1 is 40% of the available tolerance for the clearance hole. T2 is 60% for the threaded hole."
-        : "The clearance hole and threaded hole each receive the full available tolerance.";
-      document.querySelector("#result-warning").textContent = available === 0 ? "No clearance budget remains (0.0000 in)." : "";
-      inputFeedback.textContent = available === 0 ? "No clearance budget remains (0.0000 in)." : "Calculation complete. See the results below.";
-      results.hidden = false;    });
+        : "The clearance hole and threaded hole each receive the full available tolerance.");
+      const warning = available === 0 ? "No clearance budget remains (0.0000 in)." : "";
+      setText("result-warning", warning);
+      renderExplanation(input, result);
+      renderSection(result);
+      renderComparison(input, result);
+      showCalculation(true);
+      inputFeedback.textContent = warning || "Calculation complete. See the results below.";
+    });
 
     methodSelect.addEventListener("change", updateMethodDescription);
     fastenerSize.addEventListener("change", updateFastener);
