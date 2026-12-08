@@ -336,3 +336,16 @@ and also the last suggest Close the engineering source questions
 
 **Summary of response:** Explained how to open a locked chat and permanently unlock it from the chat options menu, with a note about the account PIN.
 **Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 21:53 (local time)
+**Prompt:**
+> What were the things you said I needed to check for stage 5?
+
+**Summary of response:** Explained the Stage 5 practice-mode requirements from the specification and clarified that the earlier Stage 5 build was canceled before implementation.
+**Files changed:** prompt-logs/ColinTheCarrick.md
+## 2026-12-07 23:02 (local time)
+**Prompt:**
+> how do I test the practice problems?
+
+**Summary of response:** Gave exact browser steps and expected answers for the five practice problems, including correct, incorrect, rounding, one-submission, score, and keyboard/layout checks. Clarified that the latest pulled version now includes functional Stage 5 practice mode.
+**Files changed:** prompt-logs/ColinTheCarrick.md
