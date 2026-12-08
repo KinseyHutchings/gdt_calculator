@@ -983,13 +983,13 @@
               <div class="practice-actions">
                 <div class="input-wrap">
                   <label for="practice-answer">Your answer</label>
-                  <input class="control" id="practice-answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter a value" aria-describedby="practice-hint practice-feedback">
+                  <input class="control" id="practice-answer" type="number" min="0" max="6" step="0.0001" inputmode="decimal" autocomplete="off" placeholder="Enter a value" aria-describedby="practice-hint practice-feedback">
                   <span class="unit">in</span>
                 </div>
                 <button class="button light small" id="check-practice" type="button">Check answer</button>
                 <button class="button secondary small" id="new-practice" type="button">New problem</button>
               </div>
-              <p class="field-hint" id="practice-hint">Enter a nonnegative answer in inches. One valid submission is allowed for each question.</p>
+              <p class="field-hint" id="practice-hint">Allowed: 0.0000 in to 6.0000 in; step 0.0001 in. One valid submission is allowed for each question.</p>
               <p class="practice-feedback" id="practice-feedback" role="status" aria-live="polite"></p>
               <div class="practice-solution" id="practice-solution" aria-live="polite"></div>
             </div>
@@ -1085,6 +1085,7 @@
       { basic: 1200, upper: 30, lower: 20, fastener: 860, designation: "#2-56 UNC-2A", method: "fixed", target: "t1" },
       { basic: 1400, upper: 30, lower: 20, fastener: 1120, designation: "#4-40 UNC-2A", method: "fixed", target: "t2" },
       { basic: 1610, upper: 30, lower: 20, fastener: 1380, designation: "#6-32 UNC-2A", method: "floating", target: "t1" },
+      { basic: 1200, upper: 30, lower: 20, fastener: 860, designation: "#2-56 UNC-2A", method: "floating", target: "t2" },
       { basic: 2030, upper: 30, lower: 20, fastener: 1640, designation: "#8-32 UNC-2A", method: "fixed", target: "t2" }
     ];
     const practiceState = { index: 0, problem: null, result: null, submitted: false, attempted: 0, correct: 0 };
@@ -1094,9 +1095,14 @@
     }
 
     function parsePracticeAnswer(value) {
-      const number = Number(value.trim());
-      if (!value.trim() || !Number.isFinite(number) || number < 0 || number > 60000 / 10000) return null;
-      return Math.floor(number * 10000 + 0.5 + Number.EPSILON);
+      const trimmed = value.trim();
+      if (!/^\+?(?:\d+(?:\.\d*)?|\.\d+)$/.test(trimmed)) return null;
+      const unsigned = trimmed.replace(/^\+/, "");
+      const [wholePart, fractionPart = ""] = unsigned.split(".");
+      const fractionDigits = (fractionPart + "00000").slice(0, 5);
+      let units = Number(wholePart || "0") * 10000 + Number(fractionDigits.slice(0, 4));
+      if (fractionDigits[4] >= "5") units++;
+      return Number.isSafeInteger(units) && units >= 0 && units <= 60000 ? units : null;
     }
 
     function updatePracticeScore() {
