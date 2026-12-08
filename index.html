@@ -495,6 +495,11 @@
     .score-card p { margin: 8px 0 13px; color: #d2e0de; font-size: 11px; line-height: 1.55; }
     .score-empty { color: #a9d4c4; font-size: 19px; font-weight: 760; letter-spacing: -.03em; }
     .score-empty small { color: #cedbd9; font-size: 10px; font-weight: 550; letter-spacing: 0; }
+    .practice-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: end; }
+    .practice-feedback { min-height: 0; margin: 12px 0 0; font-size: 11px; line-height: 1.55; }
+    .practice-feedback:not(:empty) { padding: 10px 12px; border-radius: 10px; background: #fff8f1; color: #74523b; }
+    .practice-solution { margin-top: 12px; padding: 12px; border: 1px solid #cfe4d9; border-radius: 10px; color: #36545a; background: #eef7f1; font-size: 10px; line-height: 1.6; white-space: pre-line; }
+    .practice-solution:empty { display: none; }
 
     .footer {
       margin-top: 31px;
@@ -973,24 +978,27 @@
         <div class="panel">
           <div class="practice-grid">
             <div class="quiz-box">
-              <div class="quiz-label">Sample question</div>
-              <p class="quiz-question">Using the available budget of 0.032 in, what tolerance is allocated to the clearance hole for a fixed-fastener problem?</p>
-              <div class="quiz-answer">
+              <div class="quiz-label" id="practice-label">Practice question</div>
+              <p class="quiz-question" id="practice-question"></p>
+              <div class="practice-actions">
                 <div class="input-wrap">
                   <label for="practice-answer">Your answer</label>
-                  <input class="control" id="practice-answer" type="text" placeholder="Enter a value" disabled>
+                  <input class="control" id="practice-answer" type="number" min="0" max="6" step="0.0001" inputmode="decimal" autocomplete="off" placeholder="Enter a value" aria-describedby="practice-hint practice-feedback">
                   <span class="unit">in</span>
                 </div>
-                <button class="button light small" type="button" disabled style="align-self:end">Check answer</button>
+                <button class="button light small" id="check-practice" type="button">Check answer</button>
+                <button class="button secondary small" id="new-practice" type="button">New problem</button>
               </div>
-              <p class="field-hint">The finished app will accept one submission and then show the worked solution.</p>
+              <p class="field-hint" id="practice-hint">Allowed: 0.0000 in to 6.0000 in; step 0.0001 in. One valid submission is allowed for each question.</p>
+              <p class="practice-feedback" id="practice-feedback" role="status" aria-live="polite"></p>
+              <div class="practice-solution" id="practice-solution" aria-live="polite"></div>
             </div>
             <aside class="score-card">
               <div>
                 <div class="eyebrow">Your session</div>
-                <p>Practice scores appear here after you complete a question.</p>
+                <p>Submit valid answers to build a practice score.</p>
               </div>
-              <div class="score-empty">No attempts yet<small> · no score recorded</small></div>
+              <div class="score-empty" id="practice-score">No attempts yet<small> · no score recorded</small></div>
             </aside>
           </div>
         </div>
@@ -1020,6 +1028,13 @@
     const explanationPrompt = document.querySelector("#explanation-prompt");
     const comparisonResults = document.querySelector("#comparison-results");
     const comparisonPrompt = document.querySelector("#comparison-prompt");
+    const practiceQuestion = document.querySelector("#practice-question");
+    const practiceAnswer = document.querySelector("#practice-answer");
+    const checkPractice = document.querySelector("#check-practice");
+    const newPractice = document.querySelector("#new-practice");
+    const practiceFeedback = document.querySelector("#practice-feedback");
+    const practiceSolution = document.querySelector("#practice-solution");
+    const practiceScore = document.querySelector("#practice-score");
 
     // Slide 5, highlighted values in "Nominal Thread Size, D (Ø in)".
     // Each size/series entry spans both external thread classes in the table.
@@ -1064,6 +1079,78 @@
         t1: available * t1Percent / 100,
         t2: available * t2Percent / 100
       };
+    }
+
+    const practiceProblems = [
+      { basic: 1200, upper: 30, lower: 20, fastener: 860, designation: "#2-56 UNC-2A", method: "fixed", target: "t1" },
+      { basic: 1400, upper: 30, lower: 20, fastener: 1120, designation: "#4-40 UNC-2A", method: "fixed", target: "t2" },
+      { basic: 1610, upper: 30, lower: 20, fastener: 1380, designation: "#6-32 UNC-2A", method: "floating", target: "t1" },
+      { basic: 1200, upper: 30, lower: 20, fastener: 860, designation: "#2-56 UNC-2A", method: "floating", target: "t2" },
+      { basic: 2030, upper: 30, lower: 20, fastener: 1640, designation: "#8-32 UNC-2A", method: "fixed", target: "t2" }
+    ];
+    const practiceState = { index: 0, problem: null, result: null, submitted: false, attempted: 0, correct: 0 };
+
+    function practiceInches(units) {
+      return (Math.floor(units + 0.5 + Number.EPSILON) / 10000).toFixed(4) + " in";
+    }
+
+    function parsePracticeAnswer(value) {
+      const trimmed = value.trim();
+      if (!/^\+?(?:\d+(?:\.\d*)?|\.\d+)$/.test(trimmed)) return null;
+      const unsigned = trimmed.replace(/^\+/, "");
+      const [wholePart, fractionPart = ""] = unsigned.split(".");
+      const fractionDigits = (fractionPart + "00000").slice(0, 5);
+      let units = Number(wholePart || "0") * 10000 + Number(fractionDigits.slice(0, 4));
+      if (fractionDigits[4] >= "5") units++;
+      return Number.isSafeInteger(units) && units >= 0 && units <= 60000 ? units : null;
+    }
+
+    function updatePracticeScore() {
+      if (practiceState.attempted === 0) {
+        practiceScore.innerHTML = "No attempts yet<small> · no score recorded</small>";
+      } else {
+        practiceScore.textContent = `${practiceState.correct} correct / ${practiceState.attempted} attempted`;
+      }
+    }
+
+    function loadPracticeProblem(index) {
+      const problem = practiceProblems[index % practiceProblems.length];
+      const result = calculateTolerance(problem);
+      practiceState.index = index % practiceProblems.length;
+      practiceState.problem = problem;
+      practiceState.result = result;
+      practiceState.submitted = false;
+      const methodName = problem.method === "fixed" ? "fixed-fastener" : "floating-fastener";
+      const targetName = problem.target === "t1" ? "the clearance-hole T1" : "the threaded-hole T2";
+      practiceQuestion.textContent = `For a ${methodName} problem using ${problem.designation} with verified F = ${practiceInches(problem.fastener)}, basic hole diameter ${practiceInches(problem.basic)}, upper deviation magnitude ${practiceInches(problem.upper)}, and lower deviation magnitude ${practiceInches(problem.lower)}, what is ${targetName}?`;
+      practiceAnswer.value = "";
+      practiceAnswer.disabled = false;
+      checkPractice.disabled = false;
+      practiceFeedback.textContent = "";
+      practiceSolution.textContent = "";
+    }
+
+    function submitPracticeAnswer() {
+      if (practiceState.submitted) return;
+      const answer = parsePracticeAnswer(practiceAnswer.value);
+      if (answer === null) {
+        practiceFeedback.textContent = "Enter a finite answer from 0.0000 in through 6.0000 in. The answer is rounded half-up to four decimal places.";
+        return;
+      }
+
+      const { problem, result } = practiceState;
+      const expected = result[problem.target];
+      const isCorrect = answer === Math.floor(expected + 0.5 + Number.EPSILON);
+      practiceState.submitted = true;
+      practiceState.attempted++;
+      if (isCorrect) practiceState.correct++;
+      practiceAnswer.disabled = true;
+      checkPractice.disabled = true;
+      practiceFeedback.textContent = isCorrect
+        ? `Correct. Your answer rounds to ${practiceInches(answer)}.`
+        : `Not quite. The expected answer is ${practiceInches(expected)}.`;
+      practiceSolution.textContent = `Worked solution\nMinimum hole limit H = ${practiceInches(problem.basic)} − ${practiceInches(problem.lower)} = ${practiceInches(result.hole)}.\nMaximum hole limit = ${practiceInches(problem.basic)} + ${practiceInches(problem.upper)} = ${practiceInches(result.maximum)}.\nAvailable budget A = ${practiceInches(result.hole)} − ${practiceInches(problem.fastener)} = ${practiceInches(result.available)}.\nT1 = ${result.t1Percent}% × ${practiceInches(result.available)} = ${practiceInches(result.t1)}.\nT2 = ${result.t2Percent}% × ${practiceInches(result.available)} = ${practiceInches(result.t2)}.`;
+      updatePracticeScore();
     }
 
     function showCalculation(ready) {
@@ -1242,9 +1329,13 @@
 
     methodSelect.addEventListener("change", updateMethodDescription);
     fastenerSize.addEventListener("change", updateFastener);
+    checkPractice.addEventListener("click", submitPracticeAnswer);
+    newPractice.addEventListener("click", () => loadPracticeProblem(practiceState.index + 1));
     updateFastener();
     updateDimensionLimits();
     updateMethodDescription();
+    loadPracticeProblem(0);
+    updatePracticeScore();
   </script>
 </body>
 </html>
