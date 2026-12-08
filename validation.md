@@ -10,6 +10,9 @@ lower-deviation magnitude. Browser captures and accessibility snapshots were
 inspected from the shared GDT Calculator page. Numeric outputs below are
 recorded exactly as displayed by the app.
 
+The practice-mode browser capture is saved as
+[practice-validation.png](./practice-validation.png).
+
 ## Results
 
 | Check | Inputs or steps | Observed result | Status |

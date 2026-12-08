@@ -29,6 +29,8 @@ lookup as unavailable pending source verification.
 See [validation.md](./validation.md) for the browser, device, inputs, observed
 results, pass/fail status, and known release limitations.
 
+Visual evidence: [practice-validation.png](./practice-validation.png).
+
 ## Project files
 
 - [index.html](./index.html): responsive application and calculation logic.
