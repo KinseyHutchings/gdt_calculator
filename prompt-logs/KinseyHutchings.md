@@ -268,3 +268,10 @@
 
 **Summary of response:** Explained that the designation is not needed for the current simplified course calculation, which uses the clearance-hole limit and external course value `F`. It is needed to represent and verify a real threaded assembly or provide a standards-based internal-thread lookup, so the control should remain unavailable until its data and role are verified.
 **Files changed:** `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-08 12:18 (local time)
+**Prompt:**
+> Commit these changes and push them to GitHub
+
+**Summary of response:** Confirmed the internal threaded-hole designation guidance was already logged and pushed as `127912c`. Logged this follow-up request and committed and pushed the prompt-log update.
+**Files changed:** `prompt-logs/KinseyHutchings.md`
