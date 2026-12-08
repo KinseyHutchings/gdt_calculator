@@ -261,3 +261,10 @@
 
 **Summary of response:** Pulled the latest changes; the branch was already up to date at `c7c44cc`. No teammate commits arrived since the previous session, so no new teammate changes need summarizing.
 **Files changed:** `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-08 12:17 (local time)
+**Prompt:**
+> How necessary is the internal threaded-hole designation?
+
+**Summary of response:** Explained that the designation is not needed for the current simplified course calculation, which uses the clearance-hole limit and external course value `F`. It is needed to represent and verify a real threaded assembly or provide a standards-based internal-thread lookup, so the control should remain unavailable until its data and role are verified.
+**Files changed:** `prompt-logs/KinseyHutchings.md`
