@@ -198,3 +198,10 @@
 
 **Summary of response:** Ran the specification's validation checks against the local app in integrated Chromium, recording observed results. Fixed/floating calculations, budget boundaries, deviation independence, stale-state behavior, comparison, rounding, and displayed diagrams passed; the lookup requirements, visible dimension-range guidance, and sampled text contrast did not fully pass.
 **Files changed:** `validation.md`, `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-08 09:46 (local time)
+**Prompt:**
+> How would you recommend fixing each of the validations that failed?
+
+**Summary of response:** Recommended making the hole-deviation range guidance explicit, resolving and documenting the authorized thread-data and F mapping before enabling lookup rows, and raising text contrast through a full contrast audit. Also recommended extracting the calculation logic for independent automated tests; no application code was changed.
+**Files changed:** `prompt-logs/KinseyHutchings.md`
