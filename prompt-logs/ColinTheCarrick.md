@@ -315,3 +315,17 @@ and also the last suggest Close the engineering source questions
 
 **Summary of response:** Built the live worked explanation, fixed and floating assembly sketches, and thread-size comparison using the same tolerance calculation as the results. Verified the reference calculations, comparison rules, and phone layout in Edge.
 **Files changed:** index.html; prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 17:30 (local time)
+**Prompt:**
+> how do i close this chat?
+
+**Summary of response:** Explained how to close the current ChatGPT tab or window and clarified that archiving or deleting a chat is a separate action.
+**Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 17:30 (local time)
+**Prompt:**
+> ColinTheCarrick
+
+**Summary of response:** Used the supplied GitHub username to identify the required individual prompt log.
+**Files changed:** prompt-logs/ColinTheCarrick.md
