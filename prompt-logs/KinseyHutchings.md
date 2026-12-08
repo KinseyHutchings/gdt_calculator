@@ -233,3 +233,10 @@
 
 **Summary of response:** Moved the calculation results directly below the assembly form and the fixed-fastener section directly below the results. Rechecked page order, calculations, practice behavior, contrast, responsive layout, and the standalone calculation tests; all passed.
 **Files changed:** `index.html`, `validation.md`, `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-08 10:53 (local time)
+**Prompt:**
+> Commit these changes and push them to GitHub.
+
+**Summary of response:** Confirmed the layout change was already committed and pushed as `600a677`. Logged this follow-up request and committed and pushed the prompt-log update.
+**Files changed:** `prompt-logs/KinseyHutchings.md`
