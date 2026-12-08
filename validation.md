@@ -155,3 +155,29 @@ This layout retest does not change the remaining release limitations: authorized
 thread-data provenance and MMC mapping, redistribution permission, and
 independent verification of the physical assembly model remain unverified.
 
+## Practice answer field readability retest
+
+Run date: 2026-12-08 11:04 local time
+Source revision: `b6943ba` plus the uncommitted answer-field change
+Browser: VS Code integrated Chromium
+Viewports: desktop 1280 × 900 px; phone 390 × 844 px
+
+| Check | Retest evidence | Status |
+| --- | --- | --- |
+| Answer field readability | Placeholder now reads “Enter value.” The field measured 280 px wide on desktop and 300 px on phone; the placeholder fits within the available text area at both sizes. | PASS |
+| Calculation and comparison regression | All four fixed reference cases and the floating reference matched; positive, zero, and negative budgets, deviation independence, all 22 supported lookup rows, stale-selection clearing, and comparison filtering/order were checked. | PASS — guarded course behavior; source/MMC limitations remain |
+| Input boundaries | Basic diameter minimum/maximum and invalid values, dynamic deviation ranges and step, equal-to-basic lower deviation, and practice-answer limits were checked. | PASS |
+| Diagram and practice behavior | Fixed and floating diagrams and results matched their method. Blank and tie answers were rejected correctly; all five valid practice answers locked after one submission and reached 5 correct / 5 attempted. | PASS |
+| Keyboard, contrast, and responsive layout | Keyboard focus moved from the answer field to Check. No sampled normal text fell below 4.5:1; no horizontal overflow appeared at either viewport. | PASS |
+| Independent calculation tests | `tests/calculator.test.html` reported 5 passed and 0 failed. | PASS |
+
+Two initial browser assertions expected different wording for the negative-budget
+message and comparison exclusions. Follow-up checks confirmed the app displayed
+the corrective “fastener is larger than the minimum hole” message, hid stale
+results, and identified 18 designations exceeding the minimum hole diameter.
+This did not indicate an application failure.
+
+The existing release limitations remain: authorized thread-data provenance and
+MMC mapping, redistribution permission, and independent verification of the
+physical assembly model are unverified.
+

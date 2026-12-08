@@ -240,3 +240,10 @@
 
 **Summary of response:** Confirmed the layout change was already committed and pushed as `600a677`. Logged this follow-up request and committed and pushed the prompt-log update.
 **Files changed:** `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-08 11:04 (local time)
+**Prompt:**
+> On the "Practice a Problem" section, make the text inside the answer fill-in box readable (make the box bigger or have the text within say "Enter value")
+
+**Summary of response:** Widened the practice answer field and shortened its placeholder to “Enter value.” Checked the field at desktop and phone widths and reran the specification behavior checks and standalone calculation tests; all passed.
+**Files changed:** `index.html`, `validation.md`, `prompt-logs/KinseyHutchings.md`
