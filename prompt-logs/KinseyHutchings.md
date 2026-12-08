@@ -191,3 +191,10 @@
 
 **Summary of response:** Pulled the latest commits and summarized Colin's Stage 3/4 calculator, explanation, diagram, and comparison work, plus Jared's Stage 5 practice mode and Stage 6 validation and documentation. Reported the validation evidence and its remaining internal-thread-data and comparison-capture limitations.
 **Files changed:** `README.md`, `index.html`, `practice-validation.png`, `prompt-logs/ColinTheCarrick.md`, `prompt-logs/jdb81103.md`, `validation.md`, `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-08 09:33 (local time)
+**Prompt:**
+> Run through the validation plan from spec.md. Present a table with each validation point showing if it passes or fails. Send the table including reasons for why a validation passed or failed
+
+**Summary of response:** Ran the specification's validation checks against the local app in integrated Chromium, recording observed results. Fixed/floating calculations, budget boundaries, deviation independence, stale-state behavior, comparison, rounding, and displayed diagrams passed; the lookup requirements, visible dimension-range guidance, and sampled text contrast did not fully pass.
+**Files changed:** `validation.md`, `prompt-logs/KinseyHutchings.md`

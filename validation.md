@@ -41,3 +41,37 @@ The practice-mode browser capture is saved as
 - A future release should add a dedicated comparison capture containing positive,
   zero, and negative candidate budgets together.
 
+## Follow-up validation run
+
+Run date: 2026-12-08
+
+Source revision: `95dc364`
+
+Browser: VS Code integrated Chromium, opened from the local `index.html`
+
+Responsive checks: phone viewport 390 x 844 px; desktop viewport 1280 x 900 px
+
+The checks below were repeated against the current app. PASS means the
+validation-plan behavior was observed; FAIL means at least one stated
+requirement remains unmet. This browser run does not verify engineering
+equivalence to ASME or close the source and assembly-definition release gates.
+
+| Check | Inputs or steps | Observed result and reason | Status |
+| --- | --- | --- | --- |
+| Fixed-fastener reference calculations | Enter the four reference rows from `spec.md`, with +0.0030 in upper and 0.0020 in lower-deviation magnitude. | All four H, A, T1, and T2 outputs matched the specification to four decimal places. | PASS |
+| Floating-fastener calculation | Use the first reference row with #2-56 UNC-2A and floating method. | H = 0.1180 in, A = 0.0320 in, and both tolerances = 0.0320 in; the explanation says both features receive the full budget. | PASS |
+| Budget boundaries | Test positive budget, zero budget using 0.1180 in basic diameter and 0.0320 in lower deviation, and negative budget using 0.0879 in basic diameter. | Positive budget calculated; zero displayed 0.0000 in tolerances and a no-clearance warning; negative budget showed a corrective message and hid results. | PASS |
+| Hole deviation independence | Use 0.1200 in basic diameter, 0.0860 in F, and 0.0020 in lower deviation; change upper deviation to 0.0050 in, then lower deviation to 0.0030 in. | Upper change affected only the maximum limit (0.1250 in); H and A stayed 0.1180 in and 0.0320 in. Lower change produced H = 0.1170 in and A = 0.0310 in. | PASS |
+| Input boundary and break tests | Try blank, zero, negative, off-step, excessive basic diameter and deviations; lower deviation equal to and greater than basic diameter; non-finite text; 0.0001 in and 6.0000 in limits; and maximum hole exactly 6.0000 in. | Invalid entries were rejected with feedback and no result; NaN and infinities were sanitized to blank and rejected. Valid boundary inputs were accepted, with negative clearance still rejected. However, upper/lower field hints do not visibly show their dynamic maximum and step, contrary to the input requirements. | FAIL |
+| Lookup and `F` provenance | Select both external classes for all listed size groups; inspect F, source text, read-only state, unsupported options, and internal designation control. | The 22 external options updated F consistently, including both classes for each group. F is read-only and the course slide is cited. Internal data is disabled; the app does not show the full required major/pitch/minor/tensile-area lookup fields, nor evidence of authorized source/reuse verification. | FAIL |
+| Stale-selection and locked-field tests | Calculate, change designation, recalculate, switch methods, inspect F and fixed split. | Changing designation cleared stale results and updated F; recalculation used the new F. F is read-only; the fixed allocation remains 40%/60% and has no editable control. | PASS |
+| Thread-size comparison | Use 0.1180 in basic diameter, 0.0320 in lower deviation, and 0.0860 in F to produce positive, zero, and negative candidate budgets. | Positive candidates appeared in ascending nominal-diameter order; zero-budget #2 candidates were labeled “No clearance”; 18 larger designations were excluded with a reason. | PASS |
+| Units, precision, and rounding | Inspect results and run the fixed reference cases; submit 0.01285 in for the 0.0128 in practice answer. | Displayed result values included inch units and matched the references. The half-up tie rounded to 0.0129 in and was correctly rejected against 0.0128 in. | PASS |
+| Diagram and explanation | Calculate fixed and floating reference cases; inspect accessible labels, text, hole limits, zones, and allocations. | Both methods showed the clearance hole, fastener, threaded hole, nominal axis, hole limits, and T1/T2 allocations; descriptions and equations matched the selected method. Physical assembly equivalence to the source remains an open release gate. | PASS |
+| Practice and accessibility | Submit blank, tie, and correct answers; cycle all five built-in problems; inspect score, one-submission lock, worked solutions, keyboard focus, and phone/desktop layout. | Invalid blank did not count; the tie was rejected; correct answers produced a score of 4 correct / 5 attempted and locked each question. Keyboard navigation and responsive overflow checks passed. A sampled field-hint contrast was 3.73:1 against white, below the common 4.5:1 target for normal text. | FAIL |
+
+This run used browser interaction checks; there is no automated application
+test suite. Calculation logic is still embedded in `index.html`, so the
+specification's requirement to separate it for independent testing remains
+unmet.
+
