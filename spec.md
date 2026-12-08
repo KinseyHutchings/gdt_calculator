@@ -37,7 +37,7 @@ universal ASME rule.
 
 1. `H` is the clearance hole's MMC diameter: the basic hole diameter minus the
    magnitude of its lower deviation.
-2. `F` is populated from the selected fastener designation using the verified fastener MMC value in the authorized lookup dataset. Show the source row and diameter definition; never substitute nominal major diameter without a verified mapping.
+2. For course examples, `F` is the value shown in the course source and must be labeled as a course value. Do not describe it as verified fastener MMC unless an authorized source confirms that mapping. A course-only result must not claim standard lookup verification or engineering equivalence.
 3. `A = H - F` is the available diametral clearance budget.
 4. For a floating-fastener problem, `T1 = 100% Ã— A` and `T2 = 100% Ã— A`. Each
    feature gets the full available tolerance under this project's
@@ -58,10 +58,11 @@ claim that the diagrams establish a universal engineering definition.
 
 ## Thread data and fastener MMC
 
-- For the course calculator, use the highlighted values in the **Nominal Thread
-  Size, D (in)** column on slide 5, “Thread Size Standardization,” as `F`.
-  Selecting an external designation fills the read-only field in inches.
-  The two external classes listed for each size and series share this value.
+- For course-only examples, use the highlighted values in the **Nominal
+  Thread Size, D (in)** column on slide 5, “Thread Size Standardization,” as
+  `F`. Label this value as course-provided, not as verified fastener MMC.
+  Selecting an external designation fills the read-only field in inches. The
+  two external classes listed for each size and series share this course value.
 - The reference cases use ASME B1.1-2003 data to match the supplied
   answer-sheet examples. Before release, document why this edition is used
   rather than a later edition and identify the exact source, edition, table,
@@ -80,12 +81,14 @@ claim that the diagrams establish a universal engineering definition.
   diameter, major-diameter limits, pitch-diameter limits, minor-diameter value
   or range, tensile-stress area when supplied, and the standard name and
   edition. Label major and pitch diameters separately.
-- Populate `F` from the selected external fastener designation using a verified fastener MMC value in the authorized lookup dataset. Show the exact source row and diameter definition. Do not substitute nominal major diameter for `F` unless the verified mapping explicitly defines them as the same.
+- For a standards-based lookup, populate `F` only from a verified fastener MMC value in the authorized dataset. Show the exact source row and diameter definition. Do not substitute nominal major diameter for `F` unless the verified mapping explicitly defines them as the same. Course-only results must visibly identify the slide 5 value as unverified for MMC.
 - If a designation has no verified `F` mapping, mark it unavailable for calculation. Thread-size comparisons may use only candidates with verified `F` values defined on the same basis as the selected calculation.
 
-The slide establishes the course lookup for the rows it shows. Additional
-designations require a documented source and mapping before they become
-available. Complete the engineering verification checklist before release.
+The slide establishes the course values for the rows it shows, but does not
+establish that those values are standard MMC limits or that standard data may
+be redistributed. Additional designations require a documented source and
+mapping before they become available. Complete the engineering verification
+checklist before presenting the lookup as standards-based.
 
 ### Engineering verification before release
 
@@ -109,7 +112,7 @@ explains how to correct them; do not silently clamp or substitute values.
 | Clearance-hole basic diameter | Number input, step `0.0001 in` | `0.0001 in` through `6.0000 in`. This is the app's input limit, not a claim about the full standard range. |
 | Upper hole deviation magnitude | Number input, step `0.0001 in` | `0 in` through `6.0000 in`, subject to the maximum hole limit being no greater than `6.0000 in`. |
 | Lower hole deviation magnitude | Number input, step `0.0001 in` | `0 in` through basic diameter minus `0.0001 in`, so minimum hole limit remains at least `0.0001 in`. |
-| Fastener MMC diameter, `F` | Read-only lookup from the selected external fastener designation; show source and diameter definition | Must have a verified mapping in the authorized dataset and be positive and no greater than `H`. If no verified mapping exists, the designation is unavailable for calculation. |
+| Course fastener value, `F` | Read-only course lookup from the selected external designation; show the exact course source and state that MMC equivalence is unverified | Must be positive and no greater than `H`. Do not present a course-only value as an authorized standards-based MMC lookup. |
 | Fixed-fastener split | Read-only display | Fixed at 40% for `T1` and 60% for `T2` in the initial release. |
 | Practice answer | Number input, step `0.0001 in` | `0 in` through `6.0000 in`; use the unit and precision shown with the question. |
 
@@ -128,10 +131,10 @@ versioned dataset. Show its full designation and available lookup values.
 Explain that nominal major diameter and pitch diameter are different values,
 and show the source and edition for every lookup.
 
-1. Fastener MMC: read `F` from the selected external fastener designation's
-   verified MMC field in the authorized lookup dataset. Show the source row
-   and diameter definition; do not substitute nominal major diameter unless
-   the verified mapping explicitly defines it as `F`.
+1. Fastener value: for course examples, read `F` from the selected course
+   designation and show its slide 5 source. Do not call it verified MMC.
+   Standards-based calculations require an authorized source row and a
+   verified diameter definition before they may be offered.
 2. Minimum hole limit / hole MMC: `H = basic hole diameter - lower deviation magnitude`.
 3. Maximum hole limit: `basic hole diameter + upper deviation magnitude`.
 4. Available diametral budget: `A = H - F`.
@@ -143,8 +146,10 @@ deviation as if it changes `H` or `A`.
 
 ## Thread-size comparison
 
-- Compare only designations in the published supported-combination list with
-  verified `F` values using the same diameter definition as the active case.
+- For standards-based results, compare only designations in the published
+  supported-combination list with verified `F` values using the same diameter
+  definition as the active case. Course-only results may compare only the
+  slide 5 course values and must identify those values as unverified for MMC.
 - For each candidate, calculate `A`, `T1`, and `T2` with the selected fixed or
   floating method. Exclude candidates with `A < 0`; identify `A = 0` as having
   no remaining clearance budget.
@@ -177,7 +182,7 @@ Clearly distinguish rounded display values from full-precision values.
    select supported thread data, and review units and valid ranges.
 3. Results: see the calculation, thread lookup, candidate comparison, and
    section view.
-4. Explanation: open detailed equations and assumptions. Define MMC, TPI, `H`, `F`, `A`, `T1`, and `T2` in plain language. Explain why the selected fixed- or floating-fastener method uses its equations, and connect each result to its input or lookup source. Address common GD&T confusion: distinguish nominal major diameter from pitch diameter and from the verified MMC value `F`; explain basic, minimum, and maximum hole diameters; and clarify that `T1` and `T2` are diametral tolerance-zone values, with radial offset equal to half the diametral value when discussing feature-center displacement. Keep the explanation within this project's simplified answer-sheet assumptions.
+4. Explanation: open detailed equations and assumptions. Define MMC, TPI, `H`, `F`, `A`, `T1`, and `T2` in plain language. Explain why the selected fixed- or floating-fastener method uses its equations, and connect each result to its input or lookup source. Address common GD&T confusion: distinguish nominal major diameter from pitch diameter and identify the course `F` as unverified for MMC; explain basic, minimum, and maximum hole diameters; and clarify that `T1` and `T2` are diametral tolerance-zone values, with radial offset equal to half the diametral value when discussing feature-center displacement. Keep the explanation within this project's simplified answer-sheet assumptions.
 5. Practice: generate or select a valid problem, accept an answer, and show
    the worked solution after submission.
 
@@ -220,7 +225,7 @@ is derived correctly from any thread designation.
 
 ### Floating-fastener reference case
 
-Use the first fixed-fastener row's dimensions and select the fastener designation whose verified lookup supplies `F = 0.086 in`. Verify `H = 0.118 in`, `A = 0.032 in`, `T1 = 0.032 in`, and `T2 = 0.032 in`.
+Use the first fixed-fastener row's dimensions and select the course designation whose slide 5 value supplies `F = 0.086 in`. Verify `H = 0.118 in`, `A = 0.032 in`, `T1 = 0.032 in`, and `T2 = 0.032 in`.
 
 ### Additional required checks
 
@@ -252,13 +257,13 @@ Run these checks on the completed app. For each check, record the build or revis
 | Floating-fastener calculation | Use the floating reference case above. | `T1 = T2 = A = 0.032 in`; the explanation says each feature gets the full available tolerance. |
 | Budget boundaries | Enter cases where `A > 0`, `A = 0`, and `A < 0`. | Positive `A` calculates normally; zero shows zero tolerance and a no-clearance warning; negative `A` is rejected with a corrective message and no result. |
 | Hole deviation independence | Change only the upper hole deviation while keeping all other inputs fixed, then change only the lower deviation. | The upper deviation changes the maximum hole limit but not H or A; the lower deviation changes the minimum hole limit, H, and A as specified. |
-| Input boundary and break tests | Try blank fields, zero and negative diameters, negative deviations, lower deviation equal to or greater than the basic diameter, values just inside and outside each documented limit or step, extremely large values, nonnumeric text, `NaN`, and positive or negative infinity. | Valid boundary values are handled as specified. Invalid values show a corrective error, do not calculate, and never display `NaN`, infinity, or stale results. |
-| Lookup and `F` provenance | Select supported external and internal designations, then try unsupported size/TPI/series/class combinations and a designation without verified `F`. | Supported rows display the correct complete designation and sourced values. Unsupported or unverified selections are unavailable; `F` is not inferred from nominal major diameter. |
+| Input boundary and break tests | Try blank fields, zero and negative diameters, negative deviations, lower deviation equal to or greater than the basic diameter, values just inside and outside each documented limit or step, extremely large values, nonnumeric text, `NaN`, and positive or negative infinity. Inspect the visible range guidance for every numeric field. | Valid boundary values are handled as specified. Invalid values show a corrective error, do not calculate, and never display `NaN`, infinity, or stale results. Each numeric field visibly shows its current minimum, maximum, and step, including dynamic deviation limits. |
+| Lookup and `F` provenance | Select supported external course designations, then try unsupported size/TPI/series/class combinations and inspect the internal lookup and source explanation. | Course values display their source and are explicitly marked unverified as MMC. Unsupported and internal values remain unavailable. A standards-based lookup is not enabled until its authorized source, permission, and complete required fields are verified. |
 | Stale-selection and locked-field tests | Select a fastener, note `F`, change designation repeatedly, switch calculation method, and try to edit read-only `F` and the fixed split. | The displayed `F` and results always match the current selection; old values never persist. The split remains 40%/60% and cannot be changed. |
 | Thread-size comparison | Use a case with candidates producing positive, zero, and negative `A`; inspect ordering and source labels. | Positive candidates calculate and sort by nominal major diameter; zero-budget candidates are identified; negative-budget or unverified candidates are excluded with a reason. |
 | Units, precision, and rounding | Review every input and output, then use values that exercise the documented display precision and exact rounding ties. | Every displayed dimension and tolerance has inch units; arithmetic keeps full precision and display rounding follows the documented rule. Results reproduce the answer-sheet values. |
 | Diagram and explanation | Review both methods and compare all labels and allocations with the selected calculation. | The diagram and text identify the same features, limits, method, and tolerance allocation; the explanation distinguishes the diameter concepts and diametral tolerance from radial offset. |
-| Practice and accessibility | Generate valid and invalid practice candidates; submit correct and incorrect answers; navigate by keyboard and inspect phone and desktop layouts. | Only valid problems appear; answer checking, one-submission behavior, worked solution, and score follow the spec. Controls and results remain labeled, usable by keyboard, and readable at both screen sizes. |
+| Practice and accessibility | Generate valid and invalid practice candidates; submit correct and incorrect answers; navigate by keyboard and inspect phone and desktop layouts and text contrast. | Only valid problems appear; answer checking, one-submission behavior, worked solution, and score follow the spec. Controls and results remain labeled, usable by keyboard, and readable at both screen sizes. Normal text meets at least 4.5:1 contrast against its background. |
 
 If any check fails, capture the inputs and observed output, investigate and fix the cause, then rerun that check and any affected checks. Record the fix and retest result; do not report a failed check as passing.
 Before the final presentation, run and record this plan, document failures and

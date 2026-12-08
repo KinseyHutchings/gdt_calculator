@@ -75,3 +75,41 @@ test suite. Calculation logic is still embedded in `index.html`, so the
 specification's requirement to separate it for independent testing remains
 unmet.
 
+## Post-fix validation
+
+Run date: 2026-12-08
+Source revision: working tree based on `d185cf4`
+Browser: VS Code integrated Chromium, local `index.html` and calculation test page
+Viewports: desktop 1280 x 900 px; phone 390 x 844 px
+
+This retest follows the fixes for dynamic input guidance, text contrast, course
+data labeling, and calculation separation. It supersedes the corresponding
+failures in the prior run; it does not certify the underlying thread values or
+the course assembly model.
+
+| Check | Retest evidence | Status |
+| --- | --- | --- |
+| Fixed-fastener reference calculations | All four specification cases matched H, A, T1, and T2 at four decimal places; displayed dimensions included inches. | PASS |
+| Floating-fastener calculation | The first reference case produced H = 0.1180 in, A = 0.0320 in, T1 = 0.0320 in, and T2 = 0.0320 in; the explanation assigns the full budget to both features. | PASS |
+| Budget boundaries | Positive, zero, and negative budgets were checked. Zero showed 0.0000 in tolerances and a no-clearance warning; negative clearance produced corrective feedback and hid the result. | PASS |
+| Hole-deviation independence | Changing only the upper deviation changed the maximum hole limit to 0.1250 in while H and A stayed 0.1180 in and 0.0320 in. Changing only the lower deviation produced H = 0.1170 in and A = 0.0310 in. | PASS |
+| Input boundary and range guidance | Blank input was rejected without retaining results. Current upper and lower deviation hints visibly included their dynamic maximum and 0.0001 in step. Calculation tests also rejected zero/invalid dimensions, excessive lower deviation, non-finite values, and an invalid method. | PASS |
+| Lookup and `F` provenance | All 22 supported external options populated read-only course `F`; source and caveat text were visible, while internal lookup remained disabled. This confirms guarded course-only behavior, not standards-based lookup: source authorization and MMC equivalence remain unverified. | PASS — guarded behavior |
+| Stale selection and locked values | Changing from #2-56 UNC-2A to #4-40 UNC-2A updated F from 0.0860 in to 0.1120 in and hid stale results until recalculation. The fixed split remains non-editable at 40%/60%. | PASS |
+| Thread-size comparison | Positive candidates appeared in nominal-major-diameter order; zero-budget #2 candidates were labeled “No clearance”; oversized candidates were excluded with a reason. | PASS |
+| Units, precision, and rounding | Result dimensions carried inch units. A 0.01285 in practice answer was rounded half-up and rejected against the expected 0.0128 in answer. | PASS |
+| Diagram and explanation | Fixed and floating diagrams and text matched their selected course method and tolerance allocations. The UI continues to state that physical assembly constraints are not independently engineering-verified. | PASS — course model only |
+| Practice and accessibility | All five built-in problems cycled; the tie answer was rejected; correct submission locked the answer and updated the score and worked solution; keyboard navigation passed. The visible-text contrast audit found no normal-text contrast below 4.5:1. | PASS |
+| Responsive layout | No horizontal overflow at 390 x 844 px; desktop check used 1280 x 900 px. | PASS |
+| Independent calculation tests | The standalone browser test page reported 5 passed and 0 failed for reference cases, budgets, deviation effects, and invalid inputs. | PASS |
+
+### Remaining release limitations
+
+- The course slide values are not independently verified as external-thread
+  MMC values, and permission to redistribute standard data is unverified.
+- Internal threaded-hole lookup remains unavailable pending an authorized,
+  complete source.
+- The fixed/floating physical assembly constraints have not been independently
+  engineering-verified. The application remains an educational course aid,
+  not an approved engineering tool.
+

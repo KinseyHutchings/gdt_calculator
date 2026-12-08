@@ -10,7 +10,7 @@
     :root {
       color-scheme: light;
       --ink: #172a35;
-      --muted: #65777d;
+      --muted: #586c71;
       --line: #dce5e1;
       --paper: #ffffff;
       --canvas: #f5f6f2;
@@ -217,6 +217,12 @@
     .button.secondary:hover { background: rgba(255,255,255,.08); }
     .button.light { color: var(--teal-dark); background: var(--teal-pale); }
     .button.light:hover { background: #cfe9df; }
+    .practice-actions .button.secondary {
+      border-color: var(--line);
+      color: var(--teal-dark);
+      background: var(--teal-pale);
+    }
+    .practice-actions .button.secondary:hover { background: #cfe9df; }
     .button.small { min-height: 35px; padding-inline: 12px; font-size: 11px; }
     .button svg { width: 15px; height: 15px; }
     .hero-art {
@@ -291,7 +297,7 @@
     .step {
       position: relative;
       padding: 0 10px 0 0;
-      color: #819095;
+      color: var(--muted);
       font-size: 10px;
       font-weight: 690;
     }
@@ -314,7 +320,7 @@
       place-items: center;
       border: 1px solid var(--line);
       border-radius: 50%;
-      color: #718187;
+      color: #586c71;
       background: white;
       font-size: 10px;
     }
@@ -334,7 +340,7 @@
       background: #fbfcfa;
       font-size: 12px;
     }
-    .control:disabled { color: #6d7f82; opacity: 1; background: #f0f3f0; }
+    .control:disabled { color: #53676d; opacity: 1; background: #f0f3f0; }
     .input-wrap { position: relative; }
     .input-wrap .control { padding-right: 48px; }
     .input-wrap .signed-input { padding-left: 27px; }
@@ -357,7 +363,7 @@
       font-size: 10px;
       pointer-events: none;
     }
-    .field-hint { margin: 5px 0 0; color: #78878a; font-size: 9px; line-height: 1.45; }
+    .field-hint { margin: 5px 0 0; color: #586c71; font-size: 11px; line-height: 1.45; }
     .form-note {
       margin-top: 15px;
       padding: 11px 12px;
@@ -449,7 +455,7 @@
     .result-context strong { color: #624630; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { padding: 9px 10px; color: #77868a; font-size: 9px; font-weight: 740; white-space: nowrap; }
+    th { padding: 9px 10px; color: var(--muted); font-size: 9px; font-weight: 740; white-space: nowrap; }
     td { padding: 11px 10px; border-top: 1px solid #edf1ee; color: #354d53; font-size: 10px; white-space: nowrap; }
     td strong { color: var(--ink); font-size: 11px; }
     .selected-fastener { background: #edf6f1; font-weight: 700; }
@@ -508,7 +514,7 @@
       justify-content: space-between;
       gap: 14px;
       border-top: 1px solid var(--line);
-      color: #79888b;
+      color: #53676d;
       font-size: 9px;
       line-height: 1.5;
     }
@@ -583,7 +589,7 @@
       .field.full { grid-column: auto; }
       label { font-size: 9px; }
       .control { min-height: 39px; padding-inline: 9px; font-size: 11px; }
-      .field-hint { font-size: 8px; }
+      .field-hint { font-size: 10px; }
       .form-note { font-size: 9px; }
       .form-actions { align-items: start; flex-direction: column; }
       .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -780,12 +786,12 @@
                   <p class="field-hint" id="internal-designation-hint">The fixed-fastener setup shows both threaded components; internal-thread data is not verified yet.</p>
                 </div>
                 <div class="field">
-                  <label for="fastener">External fastener MMC, F</label>
+                  <label for="fastener">Course fastener value, F</label>
                   <div class="input-wrap">
-                    <input class="control" id="fastener" name="fastener-mmc" type="text" placeholder="Choose a size above" readonly aria-describedby="fastener-hint">
+                    <input class="control" id="fastener" name="fastener-value" type="text" placeholder="Choose a course designation above" readonly aria-describedby="fastener-hint">
                     <span class="unit">in</span>
                   </div>
-                  <p class="field-hint" id="fastener-hint">For this exercise, F is the highlighted diameter beside the nominal thread size on slide 5.</p>
+                  <p class="field-hint" id="fastener-hint">Course F uses the highlighted nominal thread-size diameter on slide 5. Its equivalence to fastener MMC and authorization as standard data have not been verified.</p>
                 </div>
                 <div class="field">
                   <label for="upper-dev">Upper hole deviation magnitude</label>
@@ -794,7 +800,7 @@
                     <input class="control signed-input" id="upper-dev" name="upper-deviation" type="number" value="0.0030" min="0" max="5.8800" step="0.0001" inputmode="decimal" required aria-describedby="upper-dev-hint">
                     <span class="unit">in</span>
                   </div>
-                  <p class="field-hint" id="upper-dev-hint">Magnitude must be 0 in or greater; maximum hole limit may not exceed 6.0000 in.</p>
+                  <p class="field-hint" id="upper-dev-hint">Allowed: 0.0000 in to 5.8800 in; step 0.0001 in. Maximum hole diameter must not exceed 6.0000 in.</p>
                 </div>
                 <div class="field">
                   <label for="lower-dev">Lower hole deviation magnitude</label>
@@ -803,7 +809,7 @@
                     <input class="control signed-input" id="lower-dev" name="lower-deviation" type="number" value="0.0020" min="0" max="0.1199" step="0.0001" inputmode="decimal" required aria-describedby="lower-dev-hint">
                     <span class="unit">in</span>
                   </div>
-                  <p class="field-hint" id="lower-dev-hint">Magnitude must be less than the basic diameter; minimum hole limit must remain positive.</p>
+                  <p class="field-hint" id="lower-dev-hint">Allowed: 0.0000 in to 0.1199 in; step 0.0001 in. Minimum hole diameter must remain at least 0.0001 in.</p>
                 </div>
                 <div class="field full">
                   <label for="thread-status">Fastener lookup</label>
@@ -812,7 +818,7 @@
               </div>
               <div class="form-note" role="note">
                 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5m0-8h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                <span>Source: “Thread Size Standardization,” slide 5 of <em>GD&amp;T Hole Positional Tolerance Calculator</em>, citing ASME B1.1-2003.</span>
+                <span>Course source: “Thread Size Standardization,” slide 5 of <em>GD&amp;T Hole Positional Tolerance Calculator</em>, citing ASME B1.1-2003. The app has not verified MMC equivalence or permission to redistribute standard data.</span>
               </div>
               <div class="form-actions">
                 <span class="field-hint">Enter the hole dimensions and select a fastener to calculate.</span>
@@ -863,6 +869,7 @@
               </svg>
             </div>
             <p class="panel-caption" id="assembly-description"></p>
+            <p class="panel-caption">Course illustration only; physical fixed/floating assembly constraints have not been independently engineering-verified.</p>
             <div id="assembly-results" hidden>
               <p class="panel-caption" id="assembly-dimensions"></p>
               <div class="section-allocation" role="group" aria-label="Diametral position tolerance zones">
@@ -890,7 +897,7 @@
               <tbody>
                 <tr><td>Minimum hole diameter · H</td><td id="result-h"></td></tr>
                 <tr><td>Maximum hole diameter</td><td id="result-max"></td></tr>
-                <tr><td>Fastener diameter · F</td><td id="result-f"></td></tr>
+                <tr><td>Course fastener diameter · F</td><td id="result-f"></td></tr>
                 <tr><td>Available tolerance · H − F</td><td id="result-a"></td></tr>
                 <tr><td>Clearance hole · T1</td><td id="result-t1"></td></tr>
                 <tr><td>Threaded hole · T2</td><td id="result-t2"></td></tr>
@@ -957,7 +964,7 @@
         </div>
         <div class="panel" id="comparison-results" hidden>
           <p class="panel-caption" id="comparison-context"></p>
-          <p class="panel-caption">F comes from the highlighted nominal thread size column on slide 5 of the course deck. The slide cites ASME B1.1-2003.</p>
+          <p class="panel-caption">Course F comes from the highlighted nominal thread-size column on slide 5, which cites ASME B1.1-2003. It is not independently verified as thread MMC or an authorized standard lookup.</p>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Supported fastener comparison">
             <table>
               <thead><tr><th scope="col">External designation</th><th scope="col">F</th><th scope="col">Available · A</th><th scope="col">Clearance hole · T1</th><th scope="col">Threaded hole · T2</th></tr></thead>
@@ -1009,6 +1016,7 @@
       </footer>
     </main>
   </div>
+  <script src="./calculator.js"></script>
   <script>
     const setupForm = document.querySelector("#setup-form");
     const methodSelect = document.querySelector("#method");
@@ -1020,6 +1028,8 @@
     const inputFeedback = document.querySelector("#input-feedback");
     const fastenerSize = document.querySelector("#fastener-designation");
     const fastenerDiameter = document.querySelector("#fastener");
+    const upperDeviationHint = document.querySelector("#upper-dev-hint");
+    const lowerDeviationHint = document.querySelector("#lower-dev-hint");
     const results = document.querySelector("#calculation-results");
     const resultsPrompt = document.querySelector("#results-prompt");
     const assemblyFigure = document.querySelector("#assembly-figure");
@@ -1036,8 +1046,7 @@
     const practiceSolution = document.querySelector("#practice-solution");
     const practiceScore = document.querySelector("#practice-score");
 
-    // Slide 5, highlighted values in "Nominal Thread Size, D (Ø in)".
-    // Each size/series entry spans both external thread classes in the table.
+    // Course slide values; their equivalence to fastener MMC is not independently verified.
     const slideFasteners = [
       ["#0-80 UNF", "0.0600"], ["#2-56 UNC", "0.0860"],
       ["#4-40 UNC", "0.1120"], ["#6-32 UNC", "0.1380"],
@@ -1064,22 +1073,7 @@
     }
 
     // Inputs use whole units of 0.0001 in. Keep fractional units for allocations.
-    function calculateTolerance({ basic, upper, lower, fastener, method }) {
-      const hole = basic - lower;
-      const available = hole - fastener;
-      const fixed = method === "fixed";
-      const t1Percent = fixed ? 40 : 100;
-      const t2Percent = fixed ? 60 : 100;
-      return {
-        hole,
-        maximum: basic + upper,
-        available,
-        t1Percent,
-        t2Percent,
-        t1: available * t1Percent / 100,
-        t2: available * t2Percent / 100
-      };
-    }
+    const calculateTolerance = GdtCalculator.calculateTolerance;
 
     const practiceProblems = [
       { basic: 1200, upper: 30, lower: 20, fastener: 860, designation: "#2-56 UNC-2A", method: "fixed", target: "t1" },
@@ -1122,7 +1116,7 @@
       practiceState.submitted = false;
       const methodName = problem.method === "fixed" ? "fixed-fastener" : "floating-fastener";
       const targetName = problem.target === "t1" ? "the clearance-hole T1" : "the threaded-hole T2";
-      practiceQuestion.textContent = `For a ${methodName} problem using ${problem.designation} with verified F = ${practiceInches(problem.fastener)}, basic hole diameter ${practiceInches(problem.basic)}, upper deviation magnitude ${practiceInches(problem.upper)}, and lower deviation magnitude ${practiceInches(problem.lower)}, what is ${targetName}?`;
+      practiceQuestion.textContent = `For a course ${methodName} problem using ${problem.designation} with course F = ${practiceInches(problem.fastener)}, basic hole diameter ${practiceInches(problem.basic)}, upper deviation magnitude ${practiceInches(problem.upper)}, and lower deviation magnitude ${practiceInches(problem.lower)}, what is ${targetName}?`;
       practiceAnswer.value = "";
       practiceAnswer.disabled = false;
       checkPractice.disabled = false;
@@ -1172,23 +1166,29 @@
       const selected = fastenerSize.selectedOptions[0];
       fastenerDiameter.value = selected?.dataset.diameter || "";
       threadStatus.value = fastenerDiameter.value
-        ? selected.text + " · F = " + fastenerDiameter.value + " in"
+        ? selected.text + " · course F = " + fastenerDiameter.value + " in"
         : "Choose a size to see its diameter.";
       clearCalculation();
     }
 
-    function updateDimensionLimits() {
-      if (!basicHole.value || !Number.isFinite(Number(basicHole.value))) {
-        upperDeviation.max = "6.0000";
-        lowerDeviation.max = "0.0000";
-        return;
-      }
+    function formatInputUnits(units) {
+      return (units / 10000).toFixed(4) + " in";
+    }
 
-      const basicUnits = Math.round(Number(basicHole.value) * 10000);
-      const upperMaxUnits = Math.max(0, 60000 - basicUnits);
-      const lowerMaxUnits = Math.max(0, basicUnits - 1);
+    function updateDimensionLimits() {
+      const basicValue = Number(basicHole.value);
+      const basicUnits = Math.round(basicValue * 10000);
+      const isValidBasic = basicHole.value !== ""
+        && Number.isSafeInteger(basicUnits)
+        && basicUnits >= 1
+        && basicUnits <= 60000
+        && Math.abs(basicValue * 10000 - basicUnits) < 1e-8;
+      const upperMaxUnits = isValidBasic ? 60000 - basicUnits : 60000;
+      const lowerMaxUnits = isValidBasic ? basicUnits - 1 : 0;
       upperDeviation.max = (upperMaxUnits / 10000).toFixed(4);
       lowerDeviation.max = (lowerMaxUnits / 10000).toFixed(4);
+      upperDeviationHint.textContent = `Allowed: 0.0000 in to ${formatInputUnits(upperMaxUnits)}; step 0.0001 in. Maximum hole diameter must not exceed 6.0000 in.`;
+      lowerDeviationHint.textContent = `Allowed: 0.0000 in to ${formatInputUnits(lowerMaxUnits)}; step 0.0001 in. Minimum hole diameter must remain at least 0.0001 in.`;
     }
 
     function updateMethodDescription() {
@@ -1213,7 +1213,7 @@
       setText("explain-hole-min", `Minimum · ${inches(basic)} − ${inches(lower)} = ${inches(hole)}.`);
       setText("explain-hole-max", `Maximum · ${inches(basic)} + ${inches(upper)} = ${inches(maximum)}.`);
       setText("explain-budget", `${inches(hole)} − ${inches(fastener)} = ${inches(available)}.`);
-      setText("explain-source", `F uses the highlighted nominal thread diameter for ${designation} on slide 5 of the course deck.`);
+      setText("explain-source", `Course F uses the highlighted nominal thread-size diameter for ${designation} on slide 5. Its equivalence to fastener MMC has not been independently verified.`);
       setText("explain-allocation", method === "fixed"
         ? "The course method divides one clearance budget between the two features."
         : "The course method gives each feature the full clearance budget.");
@@ -1296,7 +1296,7 @@
         method: methodSelect.value
       };
       if (!Number.isFinite(input.fastener) || input.fastener <= 0) {
-        inputFeedback.textContent = "Choose a fastener with a verified MMC diameter.";
+        inputFeedback.textContent = "Choose a supported course designation with a listed F value.";
         return;
       }
       const result = calculateTolerance(input);
@@ -1308,7 +1308,7 @@
 
       const fixed = input.method === "fixed";
       setText("result-method", fixed ? "Fixed-fastener tolerance budget" : "Floating-fastener tolerance budget");
-      setText("result-designation", input.designation + " · F from the slide 5 nominal thread size column");
+      setText("result-designation", input.designation + " · course F from the slide 5 nominal thread size column");
       setText("result-h", inches(hole));
       setText("result-max", inches(maximum));
       setText("result-f", inches(input.fastener));

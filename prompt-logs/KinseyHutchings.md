@@ -205,3 +205,10 @@
 
 **Summary of response:** Recommended making the hole-deviation range guidance explicit, resolving and documenting the authorized thread-data and F mapping before enabling lookup rows, and raising text contrast through a full contrast audit. Also recommended extracting the calculation logic for independent automated tests; no application code was changed.
 **Files changed:** `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-08 10:05 (local time)
+**Prompt:**
+> Make the recommended changes as you listed to make the validations pass
+
+**Summary of response:** Implemented dynamic dimension guidance, higher-contrast text, guarded course-data provenance labels, and independently testable calculation logic with browser tests. Re-ran the validation plan successfully; authorized thread-source verification and physical assembly verification remain explicit release limitations.
+**Files changed:** `README.md`, `index.html`, `spec.md`, `calculator.js`, `tests/calculator.test.html`, `tests/calculator.test.js`, `validation.md`, `prompt-logs/KinseyHutchings.md`
