@@ -113,3 +113,26 @@ the course assembly model.
   engineering-verified. The application remains an educational course aid,
   not an approved engineering tool.
 
+## Remaining-check retest
+
+Run date: 2026-12-08 10:33 local time
+Source revision: `f26a742`
+Browser: VS Code integrated Chromium
+Viewports: desktop 1280 x 900 px; phone 390 x 844 px
+
+| Check | Inputs or steps | Observed result | Status |
+| --- | --- | --- | --- |
+| Numeric input boundaries and break tests | Checked basic diameter 0.0001 in and 6.0000 in; zero, negative, over-maximum, off-step, and 1e300 in values. With basic diameter 0.1200 in, checked upper deviation 0.0000 in and 5.8800 in, plus negative, over-maximum, off-step, and 1e300 in values; checked lower deviation 0.0000 in and 0.1199 in, plus negative, equal-to-basic, greater-than-basic, off-step, and 1e300 in values. Also passed NaN, infinities, and nonnumeric strings to the number-field value setter. | Every in-range boundary passed validity; invalid values failed it. The browser sanitized non-finite/nonnumeric values to blank, and invalid input cleared previous results without displaying NaN or infinity. All numeric controls visibly showed their minimum, maximum, and step, including the dynamic deviation limits. | PASS |
+| Lookup options and `F` provenance | Iterated all listed external designations, checked class suffix, four-decimal course value, read-only state, and matching `F` across both classes for each size. Inspected the source and MMC/permission caveat and internal control. | All 22 options across 11 size groups were consistent; internal lookup remained disabled. This verifies guarded course behavior only; it cannot verify the values against an authorized standard source or prove MMC equivalence. | PASS — guarded behavior |
+| Fixed references and selection changes | Re-entered the four fixed reference cases with +0.0030 in upper and 0.0020 in lower-deviation magnitude; changed #2-56 UNC-2A to #4-40 UNC-2A after calculation. | All four H, A, T1, and T2 sets matched the specification. The selection change updated F from 0.0860 in to 0.1120 in and cleared stale results; recalculation used the new designation. | PASS |
+| Floating reference, diagram, and explanation | Used 0.1200 in basic diameter, 0.0030 in upper deviation, 0.0020 in lower-deviation magnitude, and #2-56 UNC-2A; switched from fixed to floating. | H = 0.1180 in, A = 0.0320 in, and both tolerances = 0.0320 in. The floating diagram and text named the separate nut and full-budget allocations; accessible feature labels and term definitions were present. | PASS — course model only |
+| Comparison filtering and ordering | Used 0.1180 in basic diameter and 0.0320 in lower-deviation magnitude with #2-56 UNC-2A, giving H = 0.0860 in. | Positive #0 candidates appeared before zero-budget #2 candidates in nominal-major-diameter order; zero rows said “No clearance”; larger negative-budget candidates were excluded with a reason. | PASS |
+| Practice inputs, scoring, and rounding | Tried blank and incorrect answers; submitted the 0.01285 in tie for the 0.0128 in answer; cycled and answered all five built-in problems. | Blank input did not count; incorrect and tie submissions were rejected and locked after one attempt; the tie rounded half-up. All five problems accepted their expected answers and the score reached 5 correct / 5 attempted with worked solutions. | PASS |
+| Accessibility and responsive layout | Audited visible text contrast and checked overflow with populated results and practice states at both viewports. | No sampled normal text fell below 4.5:1; no horizontal overflow appeared at either viewport. | PASS |
+| Independent calculation tests | Opened `tests/calculator.test.html`. | 5 passed and 0 failed. | PASS |
+
+The remaining unverified items are engineering/source release gates, not
+calculator-behavior checks: authorized thread-data provenance and MMC mapping,
+redistribution permission, and independent verification of the physical
+assembly model.
+
