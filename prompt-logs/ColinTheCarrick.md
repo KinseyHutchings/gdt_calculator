@@ -329,3 +329,10 @@ and also the last suggest Close the engineering source questions
 
 **Summary of response:** Used the supplied GitHub username to identify the required individual prompt log.
 **Files changed:** prompt-logs/ColinTheCarrick.md
+
+## 2026-12-07 17:32 (local time)
+**Prompt:**
+> Or better how do I unlock it?
+
+**Summary of response:** Explained how to open a locked chat and permanently unlock it from the chat options menu, with a note about the account PIN.
+**Files changed:** prompt-logs/ColinTheCarrick.md
