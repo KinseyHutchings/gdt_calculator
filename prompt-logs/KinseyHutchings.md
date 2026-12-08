@@ -226,3 +226,10 @@
 
 **Summary of response:** Confirmed the validated application and validation evidence were already committed and pushed. Logged this follow-up request and pushed the prompt-log update.
 **Files changed:** `prompt-logs/KinseyHutchings.md`
+
+## 2026-12-08 10:50 (local time)
+**Prompt:**
+> Place the "Calculation results" section directly beneath the "Define the assembly" section. Then place the "Fixed fastener section" beneath the "Calculation results". This will make it easier for the user to find the calculation results directly after making the calculation
+
+**Summary of response:** Moved the calculation results directly below the assembly form and the fixed-fastener section directly below the results. Rechecked page order, calculations, practice behavior, contrast, responsive layout, and the standalone calculation tests; all passed.
+**Files changed:** `index.html`, `validation.md`, `prompt-logs/KinseyHutchings.md`

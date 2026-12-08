@@ -136,3 +136,22 @@ calculator-behavior checks: authorized thread-data provenance and MMC mapping,
 redistribution permission, and independent verification of the physical
 assembly model.
 
+## Post-layout retest
+
+Run date: 2026-12-08 10:50 local time
+Source revision: `9675084` plus the uncommitted layout change
+Browser: VS Code integrated Chromium
+Viewports: desktop 1280 × 900 px; phone 390 × 844 px
+
+| Check | Retest evidence | Status |
+| --- | --- | --- |
+| Setup, results, and assembly-section order | At both viewports, the setup panel is followed vertically by “Calculation results,” then the fixed-fastener section. The results navigation anchor resolves to the moved section. | PASS |
+| Calculation and lookup regression | Rechecked fixed reference cases, floating reference, zero/negative budgets, stale-result clearing, supported lookup options, and comparison behavior after moving the section. | PASS — guarded course behavior; source/MMC limitations remain |
+| Practice and keyboard interaction | Blank answers did not count; incorrect and rounding-tie submissions were rejected and locked with worked solutions; keyboard focus moved from answer to Check; all five valid problems reached 5 correct / 5 attempted. | PASS |
+| Contrast and responsive layout | With results and practice populated, no sampled normal text fell below 4.5:1 at either viewport; phone layout had no horizontal overflow. | PASS |
+| Independent calculation tests | `tests/calculator.test.html` reported 5 passed and 0 failed. | PASS |
+
+This layout retest does not change the remaining release limitations: authorized
+thread-data provenance and MMC mapping, redistribution permission, and
+independent verification of the physical assembly model remain unverified.
+

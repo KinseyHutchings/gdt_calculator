@@ -275,7 +275,7 @@
     .method-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
     .method-foot { margin-top: auto; padding-top: 13px; display: flex; align-items: center; gap: 6px; color: var(--teal-dark); font-size: 11px; font-weight: 720; }
 
-    .content-grid { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); gap: 14px; }
+    .content-grid { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .panel {
       min-width: 0;
       padding: 21px;
@@ -525,7 +525,6 @@
       .shell { grid-template-columns: 210px minmax(0, 1fr); }
       .main { padding-inline: 25px; }
       .hero { grid-template-columns: minmax(0, 1.2fr) minmax(170px, .8fr); }
-      .content-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 700px) {
@@ -828,6 +827,33 @@
             </form>
           </div>
 
+          <section id="results" aria-labelledby="results-title">
+            <div class="section-heading"><div><h2 id="results-title">Calculation results</h2>
+              <p class="section-subtitle" id="results-prompt">Select a fastener and calculate to see your results.</p></div></div>
+            <div class="panel" id="calculation-results" hidden aria-live="polite">
+              <h3 class="panel-title" id="result-method"></h3>
+              <p class="panel-caption" id="result-designation"></p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th scope="col">Value</th><th scope="col">Result</th></tr></thead>
+                  <tbody>
+                    <tr><td>Minimum hole diameter · H</td><td id="result-h"></td></tr>
+                    <tr><td>Maximum hole diameter</td><td id="result-max"></td></tr>
+                    <tr><td>Course fastener diameter · F</td><td id="result-f"></td></tr>
+                    <tr><td>Available tolerance · H − F</td><td id="result-a"></td></tr>
+                    <tr><td>Clearance hole · T1</td><td id="result-t1"></td></tr>
+                    <tr><td>Threaded hole · T2</td><td id="result-t2"></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="result-context" id="result-summary"></p>
+              <p class="result-context" id="result-warning"></p>
+              <div class="quick-links">
+                <a class="quick-link" href="#comparison"><span>Compare supported thread sizes</span><span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </section>
+
           <aside class="panel quick-card" id="section-view" aria-labelledby="assembly-title">
             <div class="panel-header">
               <div>
@@ -885,32 +911,6 @@
         </div>
       </section>
 
-      <section id="results" aria-labelledby="results-title">
-        <div class="section-heading"><div><h2 id="results-title">Calculation results</h2>
-          <p class="section-subtitle" id="results-prompt">Select a fastener and calculate to see your results.</p></div></div>
-        <div class="panel" id="calculation-results" hidden aria-live="polite">
-          <h3 class="panel-title" id="result-method"></h3>
-          <p class="panel-caption" id="result-designation"></p>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th scope="col">Value</th><th scope="col">Result</th></tr></thead>
-              <tbody>
-                <tr><td>Minimum hole diameter · H</td><td id="result-h"></td></tr>
-                <tr><td>Maximum hole diameter</td><td id="result-max"></td></tr>
-                <tr><td>Course fastener diameter · F</td><td id="result-f"></td></tr>
-                <tr><td>Available tolerance · H − F</td><td id="result-a"></td></tr>
-                <tr><td>Clearance hole · T1</td><td id="result-t1"></td></tr>
-                <tr><td>Threaded hole · T2</td><td id="result-t2"></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="result-context" id="result-summary"></p>
-          <p class="result-context" id="result-warning"></p>
-          <div class="quick-links">
-            <a class="quick-link" href="#comparison"><span>Compare supported thread sizes</span><span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-      </section>
       <section id="explanation" aria-labelledby="explanation-title">
         <div class="section-heading">
           <div>
